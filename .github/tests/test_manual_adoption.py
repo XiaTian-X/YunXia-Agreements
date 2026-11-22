@@ -16,7 +16,8 @@ class ManualAdoption(unittest.TestCase):
         metadata = json.loads((AGREEMENT / "agreement.json").read_bytes())
         names = metadata["name"].split(" / ")
         self.assertFalse((AGREEMENT / "text.txt").exists())
-        title = (AGREEMENT / "LICENSE.txt").read_text(encoding="utf-8").splitlines()[0]
+        self.assertFalse((AGREEMENT / "LICENSE.txt").exists())
+        title = (AGREEMENT / "LICENSE.md").read_text(encoding="utf-8").splitlines()[0]
         for name in names:
             self.assertIn(name, title)
         guide_heading = (AGREEMENT / "adoption.md").read_text(encoding="utf-8").splitlines()[0]
@@ -27,7 +28,7 @@ class ManualAdoption(unittest.TestCase):
         aid, version, digest = (base[k] for k in ("agreement_id", "version", "sha256"))
         entry = json.loads((ROOT / "registry" / aid / (version + ".json")).read_bytes())
         source = entry["source"]
-        names = {"LICENSE.txt", "text.txt"}.intersection(source["files"])
+        names = {"LICENSE.md", "LICENSE.txt", "text.txt"}.intersection(source["files"])
         self.assertEqual(len(names), 1)
         body_name, = names
         payload = subprocess.check_output(

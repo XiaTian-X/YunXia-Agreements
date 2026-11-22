@@ -19,7 +19,7 @@
 
 | 协议 | 工作正文 | 固定历史 | 正式发布 |
 | --- | --- | --- | --- |
-| [允夏宽松许可证](agreements/yunxia-license/README.md) | [0.9.3 工作草案](agreements/yunxia-license/LICENSE.txt) | [三份 imported-draft](#固定历史草案) | 暂无 |
+| [允夏宽松许可证](agreements/yunxia-license/README.md) | [0.9.3 工作草案](agreements/yunxia-license/LICENSE.md) | [三份 imported-draft](#固定历史草案) | 暂无 |
 
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 

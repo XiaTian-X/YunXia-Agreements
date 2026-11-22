@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 AGREEMENT = ROOT / "agreements/yunxia-license"
 TOOL = ROOT / ".yunxia-tool"
 FIXTURE = "guide-delivery-fixture"
-PAYLOAD = {"LICENSE.txt", "adoption.md", "notes.md", "review.json"}
+PAYLOAD = {"LICENSE.md", "adoption.md", "notes.md", "review.json"}
 
 
 def anchors(markdown):
@@ -84,6 +84,25 @@ def freeze_fixture(repo, guide, terms):
 
 
 class GuideDelivery(unittest.TestCase):
+    def assert_documents_resolve(self, directory):
+        for name in ("adoption.md", "LICENSE.md"):
+            with self.subTest(document=name, directory=directory.name):
+                self.assertEqual(broken_links(directory / name, directory), [])
+
+    def test_glossary_defines_six_terms_with_local_clause_links(self):
+        terms = (AGREEMENT / "LICENSE.md").read_text(encoding="utf-8")
+        glossary = terms.split("## 名词解释\n", 1)[1].split("\n## ", 1)[0]
+        rows = [line for line in glossary.splitlines() if line.startswith("| **")]
+        self.assertCountEqual(
+            [line.split("**")[1] for line in rows],
+            ["许可人", "许可内容", "独立实现", "交付", "再许可", "独立备选许可"],
+        )
+        for row in rows:
+            _, _, explanation, links, _ = row.split("|")
+            self.assertTrue(explanation.strip())
+            self.assertRegex(links, r"\[第 [1-9] 节\]\(#[^)]+\)")
+        self.assertEqual(broken_links(AGREEMENT / "LICENSE.md", AGREEMENT), [])
+
     def test_document_links_in_protocol_repository(self):
         files = subprocess.check_output(["git", "ls-files", "-z", "*.md"], cwd=ROOT)
         for rel in files.decode().rstrip("\0").split("\0"):
@@ -94,19 +113,19 @@ class GuideDelivery(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             guide = root / "adoption.md"
-            guide.write_text("[missing](no.md) [section](#gone) [escape](../) [ok](LICENSE.txt)\n"
+            guide.write_text("[missing](no.md) [section](#gone) [escape](../) [ok](LICENSE.md)\n"
                              "[valid](notes.md#details) [broken](notes.md#absent)\n")
             (root / "notes.md").write_text("## Details\n")
-            (root / "LICENSE.txt").write_text("Test only.\n")
+            (root / "LICENSE.md").write_text("Test only.\n")
             self.assertEqual(broken_links(guide, root), ["no.md", "#gone", "../", "notes.md#absent"])
 
     def test_guide_in_a_standalone_draft_directory(self):
         with tempfile.TemporaryDirectory() as folder:
             draft = Path(folder).resolve() / "draft-preview"
             draft.mkdir()
-            for name in ("LICENSE.txt", "adoption.md"):
+            for name in ("LICENSE.md", "adoption.md"):
                 (draft / name).write_bytes((AGREEMENT / name).read_bytes())
-            self.assertEqual(broken_links(draft / "adoption.md", draft), [])
+            self.assert_documents_resolve(draft)
 
     def test_guide_survives_candidate_and_each_delivery_channel(self):
         lock = json.loads((ROOT / "toolchain.lock.json").read_bytes())
@@ -119,7 +138,7 @@ class GuideDelivery(unittest.TestCase):
         from yunxia import lifecycle, publication
 
         guide = (AGREEMENT / "adoption.md").read_bytes()
-        terms = (AGREEMENT / "LICENSE.txt").read_bytes()
+        terms = (AGREEMENT / "LICENSE.md").read_bytes()
         for channel in ("local", "zip"):
             with self.subTest(channel=channel), tempfile.TemporaryDirectory() as folder:
                 sandbox = Path(folder).resolve()
@@ -134,9 +153,9 @@ class GuideDelivery(unittest.TestCase):
                 for name, data in candidate["_payload"].items():
                     (stage / name).write_bytes(data)
                 with self.subTest(material="candidate"):
-                    self.assertEqual((stage / "LICENSE.txt").read_bytes(), terms)
+                    self.assertEqual((stage / "LICENSE.md").read_bytes(), terms)
                     self.assertEqual((stage / "adoption.md").read_bytes(), guide)
-                    self.assertEqual(broken_links(stage / "adoption.md", stage), [])
+                    self.assert_documents_resolve(stage)
 
                 publish = dict(decision, confirmed_by="Fixture", candidate_sha256=candidate["_package_sha256"])
                 delivery = sandbox / "delivery"
@@ -156,10 +175,10 @@ class GuideDelivery(unittest.TestCase):
                 self.assertEqual(manifest["files"], {
                     name: hashlib.sha256((delivery / name).read_bytes()).hexdigest() for name in PAYLOAD
                 })
-                self.assertEqual((delivery / "LICENSE.txt").read_bytes(), terms)
+                self.assertEqual((delivery / "LICENSE.md").read_bytes(), terms)
                 self.assertEqual((delivery / "adoption.md").read_bytes(), guide)
-                self.assertEqual(broken_links(delivery / "adoption.md", delivery), [])
+                self.assert_documents_resolve(delivery)
                 if channel == "local":
                     self.assertEqual({p.name: p.read_bytes() for p in latest.iterdir()},
                                      {p.name: p.read_bytes() for p in delivery.iterdir()})
-                    self.assertEqual(broken_links(latest / "adoption.md", latest), [])
+                    self.assert_documents_resolve(latest)

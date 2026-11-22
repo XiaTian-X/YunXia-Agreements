@@ -1,2 +1,3 @@
 agreements/*/text.txt -text
 agreements/**/LICENSE.txt -text
+agreements/**/LICENSE.md -text
