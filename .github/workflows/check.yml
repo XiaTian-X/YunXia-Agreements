@@ -34,4 +34,6 @@ jobs:
           persist-credentials: false
       - name: Validate protocol data and preserved Git history
         run: python -B .yunxia-tool/tooling/yunxia.py check --repository "$GITHUB_WORKSPACE"
+      - name: Check fixed references in the manual adoption templates
+        run: python -B -m unittest discover -s .github/tests
       - run: git diff --exit-code

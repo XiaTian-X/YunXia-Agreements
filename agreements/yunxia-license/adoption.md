@@ -2,6 +2,8 @@
 
 当前只有冻结草案，试用时应明确选择草案及确切摘要。协议正文按原字节提供；项目通过内容范围和采用声明适配，不能由工具替换条款。以下内容来自原 0.9.3 配套，正文要求、第三方或法定要求、内部管理建议分别适用。
 
+人工声明模板以 [0.9.3-draft.2 的固定登记](https://github.com/XiaTian-X/YunXia-Agreements/blob/003616a75fefe106a04889a550adf728fb4d0051/registry/yunxia-license/0.9.3-draft.2.json) 为例。选择其他草案时，从对应登记复制协议 ID、固定版本和正文 SHA-256，填写实际交付的全文位置，并核对该文件的摘要。正文首页的“0.9.3”由两份不同的固定草案共用。
+
 文中旧记录格式和旧文件名用于说明历史来源；旧资产登记检查器与转换步骤已退出当前工具。自动化输入以当前 Skill 工作流为准，其他内部证据可由项目自行组织。
 
 工具示例见 [Skill 工作流](https://github.com/XiaTian-X/YunXia/blob/bf25ad2257e48d6fc13b116d5b46802ad4517bf6/skills/yunxia/references/workflow.md)。需要维护其他协议时，应核对其自身采用规则。
