@@ -35,4 +35,6 @@
 
 AI 输出按组成和来源判断；模型材料、权重、普通输出与运行 API 合同分别记录。出现第三方许可和平台要求不能同时履行的情况时，定位受影响范围，核对替代授权或调整发布路径。通用说明不能代替该判断。
 
+例如，检索助手从客户手册取出一段文字，发给服务商，再把包含该段的答复提供给用户。可按“向服务商提供摘录”和“向用户转交摘录”分两行核对，各填实际接收方和允许该用途的依据。
+
 使用 Skill 记录事实时见[当前 Skill 工作流](https://github.com/XiaTian-X/YunXia/blob/bf25ad2257e48d6fc13b116d5b46802ad4517bf6/skills/yunxia/references/workflow.md)，公开与内部材料的界限见 [披露指南](../adoption.md#disclosure-guide)。
