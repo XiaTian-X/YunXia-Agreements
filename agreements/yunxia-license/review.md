@@ -26,7 +26,7 @@
 
 历史来源中的 `E-fixed`、`E-inventory` 分别支持正文与文件盘点。`E-instruction` 支持项目试行任务，`AI-self-trial` 和 `AI-naming-20261024` 记录了部分编辑和更名。`legal_rights_verified` 为 `false`，`confirmed_grant_events` 为空，所列 AI 账户条款记录为 `T-account-pending`。历史核验过的 jsonschema 发行物自带 MIT 声明，本轮实测的目录和 ZIP 均不含其实现。
 
-若选择仅从模板仓库的 `latest/` 提供草案，来源和授权核对以实际放入该目录的文件为准。接收者可从同目录的 `text.txt`、`adoption.md` 开始，读取示例所用的固定引用并核对正文摘要。已单独验证仅含这两份文件时指南的相对链接。仅按目录提供草案时，无需为此生成 `notes.md`、`review.json` 或 `manifest.json`。
+已按确切草案版本核对独立目录内的 `text.txt` 和 `adoption.md`，仅含这两份文件时指南的相对链接可用。当前 registry 中正式发布数为零，依[系列原则](../../docs/principles.md)，协议仓尚无可复制到 `agreements/yunxia-license/latest/` 的正式版。
 
 **批准前需要有权主体确认的事项**
 

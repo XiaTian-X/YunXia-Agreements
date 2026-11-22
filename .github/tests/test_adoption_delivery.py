@@ -100,13 +100,13 @@ class GuideDelivery(unittest.TestCase):
             (root / "text.txt").write_text("Test only.\n")
             self.assertEqual(broken_links(guide, root), ["no.md", "#gone", "../", "notes.md#absent"])
 
-    def test_guide_in_a_standalone_latest_directory(self):
+    def test_guide_in_a_standalone_draft_directory(self):
         with tempfile.TemporaryDirectory() as folder:
-            latest = Path(folder).resolve() / "latest"
-            latest.mkdir()
+            draft = Path(folder).resolve() / "draft-preview"
+            draft.mkdir()
             for name in ("text.txt", "adoption.md"):
-                (latest / name).write_bytes((AGREEMENT / name).read_bytes())
-            self.assertEqual(broken_links(latest / "adoption.md", latest), [])
+                (draft / name).write_bytes((AGREEMENT / name).read_bytes())
+            self.assertEqual(broken_links(draft / "adoption.md", draft), [])
 
     def test_guide_survives_candidate_and_each_delivery_channel(self):
         lock = json.loads((ROOT / "toolchain.lock.json").read_bytes())
@@ -125,6 +125,8 @@ class GuideDelivery(unittest.TestCase):
                 sandbox = Path(folder).resolve()
                 repo = sandbox / "repo"
                 candidate, decision = freeze_fixture(repo, guide, terms)
+                latest = repo / "agreements" / FIXTURE / "latest"
+                self.assertFalse(latest.exists())
                 self.assertEqual(set(candidate["files"]), PAYLOAD)
                 self.assertEqual(set(candidate["_payload"]), PAYLOAD | {"release.json"})
                 stage = sandbox / "candidate"
@@ -143,6 +145,7 @@ class GuideDelivery(unittest.TestCase):
                 else:
                     _, assets = publication.prepare(repo, FIXTURE, "1-rc.1", "1", "github-release",
                                                     "fixture/repository", publish)
+                    self.assertFalse(latest.exists())
                     self.assertEqual(set(assets), {f"{FIXTURE}-1.zip"})
                     with zipfile.ZipFile(io.BytesIO(assets[f"{FIXTURE}-1.zip"])) as archive:
                         self.assertCountEqual(archive.namelist(), PAYLOAD | {"manifest.json"})
@@ -156,3 +159,7 @@ class GuideDelivery(unittest.TestCase):
                 self.assertEqual((delivery / "text.txt").read_bytes(), terms)
                 self.assertEqual((delivery / "adoption.md").read_bytes(), guide)
                 self.assertEqual(broken_links(delivery / "adoption.md", delivery), [])
+                if channel == "local":
+                    self.assertEqual({p.name: p.read_bytes() for p in latest.iterdir()},
+                                     {p.name: p.read_bytes() for p in delivery.iterdir()})
+                    self.assertEqual(broken_links(latest / "adoption.md", latest), [])
