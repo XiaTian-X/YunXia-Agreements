@@ -1,17 +1,25 @@
 {
-  "format_version": 1,
   "agreement_id": "yunxia-license",
-  "name": "允夏许可证 / YunXia License",
-  "kind": "license",
-  "purpose": "为需要范围明确的中文宽松许可安排提供协议，覆盖已有正文明确涉及的内容与使用情形。",
-  "target_version": "0.9.3",
-  "stage": "review",
-  "maintenance": "active",
-  "recommended": null,
-  "review": null,
   "base": {
     "agreement_id": "yunxia-license",
-    "version": "0.9.3-draft.2",
-    "sha256": "1d29032215369e616aaf3e8cb10541a4774346870cbc4fe3ff4711e3eba91936"
-  }
+    "sha256": "1d29032215369e616aaf3e8cb10541a4774346870cbc4fe3ff4711e3eba91936",
+    "version": "0.9.3-draft.2"
+  },
+  "format_version": 1,
+  "kind": "license",
+  "maintenance": "active",
+  "name": "允夏宽松许可证 / YunXia Permissive License",
+  "name_history": [
+    {
+      "date": "2026-11-22",
+      "from": "允夏许可证 / YunXia License",
+      "reason": "维护者确认以“宽松”标明本许可证的授权取向，便于在允夏系列协议中识别和引用。",
+      "to": "允夏宽松许可证 / YunXia Permissive License"
+    }
+  ],
+  "purpose": "为需要范围明确的中文宽松许可安排提供协议，覆盖已有正文明确涉及的内容与使用情形。",
+  "recommended": null,
+  "review": null,
+  "stage": "draft",
+  "target_version": "0.9.3"
 }

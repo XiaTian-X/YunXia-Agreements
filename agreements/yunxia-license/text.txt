@@ -1,4 +1,4 @@
-允夏许可证（YunXia License）
+允夏宽松许可证（YunXia Permissive License）
 版本：0.9.3（审阅草案）
 
 宗旨与适用范围
