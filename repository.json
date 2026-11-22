@@ -1,5 +1,6 @@
 {
   "format_version": 1,
   "migration": "provenance/repository-migration.json",
-  "repository_id": "yunxia-agreements"
+  "repository_id": "yunxia-agreements",
+  "versioning": "calendar-shanghai-v1"
 }
