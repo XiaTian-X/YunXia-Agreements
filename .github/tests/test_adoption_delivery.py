@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 AGREEMENT = ROOT / "agreements/yunxia-license"
 TOOL = ROOT / ".yunxia-tool"
 FIXTURE = "guide-delivery-fixture"
-PAYLOAD = {"text.txt", "adoption.md", "notes.md", "review.json"}
+PAYLOAD = {"LICENSE.txt", "adoption.md", "notes.md", "review.json"}
 
 
 def anchors(markdown):
@@ -94,17 +94,17 @@ class GuideDelivery(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             guide = root / "adoption.md"
-            guide.write_text("[missing](no.md) [section](#gone) [escape](../) [ok](text.txt)\n"
+            guide.write_text("[missing](no.md) [section](#gone) [escape](../) [ok](LICENSE.txt)\n"
                              "[valid](notes.md#details) [broken](notes.md#absent)\n")
             (root / "notes.md").write_text("## Details\n")
-            (root / "text.txt").write_text("Test only.\n")
+            (root / "LICENSE.txt").write_text("Test only.\n")
             self.assertEqual(broken_links(guide, root), ["no.md", "#gone", "../", "notes.md#absent"])
 
     def test_guide_in_a_standalone_draft_directory(self):
         with tempfile.TemporaryDirectory() as folder:
             draft = Path(folder).resolve() / "draft-preview"
             draft.mkdir()
-            for name in ("text.txt", "adoption.md"):
+            for name in ("LICENSE.txt", "adoption.md"):
                 (draft / name).write_bytes((AGREEMENT / name).read_bytes())
             self.assertEqual(broken_links(draft / "adoption.md", draft), [])
 
@@ -119,7 +119,7 @@ class GuideDelivery(unittest.TestCase):
         from yunxia import lifecycle, publication
 
         guide = (AGREEMENT / "adoption.md").read_bytes()
-        terms = (AGREEMENT / "text.txt").read_bytes()
+        terms = (AGREEMENT / "LICENSE.txt").read_bytes()
         for channel in ("local", "zip"):
             with self.subTest(channel=channel), tempfile.TemporaryDirectory() as folder:
                 sandbox = Path(folder).resolve()
@@ -134,7 +134,7 @@ class GuideDelivery(unittest.TestCase):
                 for name, data in candidate["_payload"].items():
                     (stage / name).write_bytes(data)
                 with self.subTest(material="candidate"):
-                    self.assertEqual((stage / "text.txt").read_bytes(), terms)
+                    self.assertEqual((stage / "LICENSE.txt").read_bytes(), terms)
                     self.assertEqual((stage / "adoption.md").read_bytes(), guide)
                     self.assertEqual(broken_links(stage / "adoption.md", stage), [])
 
@@ -156,7 +156,7 @@ class GuideDelivery(unittest.TestCase):
                 self.assertEqual(manifest["files"], {
                     name: hashlib.sha256((delivery / name).read_bytes()).hexdigest() for name in PAYLOAD
                 })
-                self.assertEqual((delivery / "text.txt").read_bytes(), terms)
+                self.assertEqual((delivery / "LICENSE.txt").read_bytes(), terms)
                 self.assertEqual((delivery / "adoption.md").read_bytes(), guide)
                 self.assertEqual(broken_links(delivery / "adoption.md", delivery), [])
                 if channel == "local":

@@ -15,7 +15,8 @@ class ManualAdoption(unittest.TestCase):
     def test_working_text_and_guide_identify_current_license(self):
         metadata = json.loads((AGREEMENT / "agreement.json").read_bytes())
         names = metadata["name"].split(" / ")
-        title = (AGREEMENT / "text.txt").read_text(encoding="utf-8").splitlines()[0]
+        self.assertFalse((AGREEMENT / "text.txt").exists())
+        title = (AGREEMENT / "LICENSE.txt").read_text(encoding="utf-8").splitlines()[0]
         for name in names:
             self.assertIn(name, title)
         guide_heading = (AGREEMENT / "adoption.md").read_text(encoding="utf-8").splitlines()[0]
@@ -26,8 +27,11 @@ class ManualAdoption(unittest.TestCase):
         aid, version, digest = (base[k] for k in ("agreement_id", "version", "sha256"))
         entry = json.loads((ROOT / "registry" / aid / (version + ".json")).read_bytes())
         source = entry["source"]
+        names = {"LICENSE.txt", "text.txt"}.intersection(source["files"])
+        self.assertEqual(len(names), 1)
+        body_name, = names
         payload = subprocess.check_output(
-            ["git", "show", source["commit"] + ":" + source["files"]["text.txt"]], cwd=ROOT
+            ["git", "show", source["commit"] + ":" + source["files"][body_name]], cwd=ROOT
         )
         self.assertEqual(digest, hashlib.sha256(payload).hexdigest())
         fixed_name = entry["display_name"].split(" / ", 1)[0]

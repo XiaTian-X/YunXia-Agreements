@@ -1,6 +1,6 @@
 # 允夏宽松许可证采用指南
 
-同目录的[协议正文](text.txt)可用于核对此份材料的标题和条款。2026-11-22 的 0.9.3 工作稿改名为《允夏宽松许可证》（YunXia Permissive License），当日尚无以此名称固定的版本。以下填写示例选用更名前已固定的历史草案。
+同目录的[协议正文](LICENSE.txt)可用于核对此份材料的标题和条款。2026-11-22 的 0.9.3 工作稿改名为《允夏宽松许可证》（YunXia Permissive License），当日尚无以此名称固定的版本。以下填写示例选用更名前已固定的历史草案。
 
 示例选用《允夏许可证》（YunXia License）。协议 ID 为 `yunxia-license`，固定版本为 `0.9.3-draft.2`，正文 SHA-256 为 `1d29032215369e616aaf3e8cb10541a4774346870cbc4fe3ff4711e3eba91936`。两份不同的固定草案在正文首页都写作“0.9.3”。试用这一版时，请取用[该版原名全文](https://raw.githubusercontent.com/XiaTian-X/YunXia-Agreements/cc76cb61f05c48f51e22f67af3660b261d213e32/releases/yunxia-license/0.9.3-draft.2/text.txt)，按[固定登记](https://github.com/XiaTian-X/YunXia-Agreements/blob/003616a75fefe106a04889a550adf728fb4d0051/registry/yunxia-license/0.9.3-draft.2.json)核对摘要。采用声明写明所选版本的名称、上述三项引用和实际全文位置。以实体载体移交时，随附核对过的该版全文。
 
