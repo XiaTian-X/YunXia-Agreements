@@ -1,0 +1,103 @@
+{
+  "agreement_id": "yunxia-license",
+  "display_name": "允夏宽松许可证 / YunXia Permissive License",
+  "files": {
+    "LICENSE.md": "a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a",
+    "adoption.md": "56c48fe878a9f93b76be57676436a7b6134908c344a1228ae6013ddc5c8d5513",
+    "notes.md": "89646d414ced168c3b7566569ddf1ee4bdd97225e16a1f628bed8e9bd2d77335",
+    "review.json": "af26df6f9006df0d8902a38cad565e463bb1e6ff10eda0646f16b3bd228a1925"
+  },
+  "format_version": 2,
+  "kind": "license",
+  "notes": "# 允夏宽松许可证版本说明\n\n本版沿用协议 ID `yunxia-license`。以下变化以固定草案《允夏许可证》`0.9.3-draft.2` 为比较基线。采用新版时，按其固定登记或随附声明核对名称、确切版本与正文 SHA-256。正式交付包的固定引用见同目录 `manifest.json` 的 `agreement` 字段。\n\n| 主题 | 对采用者的影响 |\n| --- | --- |\n| 文本与选版 | 中英文名称调整为《允夏宽松许可证》（YunXia Permissive License），中文正文采用带术语解释的 Markdown。既有授权依原版本和原范围继续执行。 |\n| 公开与授权的持续效力 | 首次公开未发表材料时，须核对依法有权决定公开的主体及其同意范围。在相应权利存续期间，许可人不得单方撤销已按本版有效授予的许可，适用法律的强制规定另有要求的除外。对已由有权主体按本版提供的内容，后来取得副本的人仍可依本版条件直接取得许可。 |\n| 专利 | 贡献者明确同意并入可确定的目标版本时，专利许可还可覆盖实施两者结合才具体公开的方案所必需的权利要求。授予或实施会产生新增第三方对价的，须核对许可人是否有权免费授予并已明确同意自行承担该对价。 |\n| 声明与署名 | 交付前已明确知悉、经可靠依据确认且适用于该部分的遗漏声明或署名，应在本次交付中补齐。声明全文如何随附或提供，取决于本次向接收者交付的方式。 |\n| AI 制作与交付 | 训练、微调、建索引时使用输入，与对外提供权重、索引或运行结果分别判断。接收者、实际提供的内容和所需权限决定本次交付条件。 |\n| 保证与责任 | 第 8 节列明作者、许可人和仅转交副本者的保证及责任范围，依法不得免除的责任和各方另行作出的承诺仍然适用。 |\n\n## 本版材料的授权与署名\n\n夏Xià于 2026-11-29 以个人身份确认以下安排。前四类材料的下游复用适用于由本次定稿首次原样冻结的候选形成的首次正式版。自指定 GitHub Release 及与该候选相符的完整正式 ZIP 附件首次一同公开可取时生效，以北京时间记录。[协议仓官方发布页](https://github.com/XiaTian-X/YunXia-Agreements/releases)\n\n| 材料 | 复用范围 |\n| --- | --- |\n| 许可证文书 `LICENSE.md` | 夏Xià有权许可的文书表达按该首次正式版《允夏宽松许可证》提供。全文见正式包内 `LICENSE.md`。 |\n| 六份完整模板 | 夏Xià有权许可的原创说明和示范措辞按与正文相同的允夏许可提供。六份文件位于对应固定标签或来源提交的 `agreements/yunxia-license/templates/`。 |\n| 采用指南 `adoption.md` | 夏Xià有权许可的说明文字按 CC BY 4.0 提供，署名夏Xià。[CC BY 4.0 法律文本](https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans) |\n| 指南内四段示例 | “按所选固定版本填写声明”表中“可复制的声明”列的项目、知识内容、贡献、独立备选许可四段原创措辞适用 CC0 1.0 的权利放弃及后备许可。[CC0 1.0 法律文本](https://creativecommons.org/publicdomain/zero/1.0/legalcode.zh-hans) |\n\n上述范围以夏Xià有权处分的表达为限。已标明的第三方引文、所引历史许可文本、法律法规及填写人新增内容各依其原有依据处理。正式包的 `manifest.json` 用 `agreement.version` 标识正式号，用 `publication_decision.candidate_sha256` 标识发布决定所选的候选包。六份模板可按 `source.commit` 和 `source.snapshot.files` 中的模板摘要核对。\n\n**本版本说明的分发许可。** 本说明署名夏Xià。夏Xià允许其指定的维护者在另行确认的时间、范围内，于首发且当前唯一的官方渠道 GitHub 仓库 `XiaTian-X/YunXia-Agreements` 原样复制和提供本说明，保留署名、适用通知及第三方引文的原有条件。各阶段按下列用途执行。\n\n- **首次公开推送。** 经确认后，可公开 `release-notes.md` 原文件、登记内嵌的说明全文，以及获准公开的提交历史、标签源码归档中的相应副本。\n- **制备草稿。** 从获准准备时起，可将全文写入未公开的 GitHub Release 草稿，将 `notes.md` 编入正式 ZIP 并上传为草稿附件。\n- **正式首发。** 在获准公开的 Release 页面展示全文，并使含 `notes.md` 的正式 ZIP 可供下载。\n- **回执后的仓库副本。** 交付核验通过且登记完成回执后，可原样同步并推送 `agreements/yunxia-license/latest/notes.md`，供单独查阅和下载。\n\n实际公开须有覆盖所涉材料、候选及渠道的相应决定。将说明单独改编、另行许可或交由新增平台或独立镜像分发，须另有相应权限。\n",
+  "publication": null,
+  "review": {
+    "basis": "夏Xià以个人身份确认五类材料各自的授权、署名、生效安排和例外，经本人核对，除已标明的引用外未发现其他已知外来段落。按其委托对最终材料执行审阅和独立复核，核对九节条款及术语、四段示例原文、六份模板、历史版本引用、隔离交付链接和已审版本说明。批准本次材料用于本地冻结候选。首次推送范围及 GitHub 正式发布另行确认。",
+    "date": "2026-11-29",
+    "decision": "approved",
+    "open_issues": [],
+    "reviewer": "Codex（受夏Xià委托审阅）",
+    "source_sha256": "e9bf8558d9637c0c7aa9b5773719906d1402f6328b9bca82b4786fc735324a22",
+    "source_snapshot": {
+      "agreement": {
+        "agreement_id": "yunxia-license",
+        "base": {
+          "agreement_id": "yunxia-license",
+          "sha256": "1d29032215369e616aaf3e8cb10541a4774346870cbc4fe3ff4711e3eba91936",
+          "version": "0.9.3-draft.2"
+        },
+        "kind": "license",
+        "name": "允夏宽松许可证 / YunXia Permissive License",
+        "purpose": "为需要范围明确的中文宽松许可安排提供协议，覆盖已有正文明确涉及的内容与使用情形。",
+        "target_version": "0.9.3"
+      },
+      "dependencies": {
+        "agreements/yunxia-license/release-notes.md": "89646d414ced168c3b7566569ddf1ee4bdd97225e16a1f628bed8e9bd2d77335",
+        "docs/project-rights.md": "736c8f189b8268a26735f8cbff785c6811f30e35b67cb2e06b5ecb15d31b1056"
+      },
+      "files": {
+        "LICENSE.md": "a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a",
+        "README.md": "6fc8880892270a368aaee9d2c4071e8c0cc6abca4e1fb6c2c4011f9b0337a34e",
+        "adoption.md": "56c48fe878a9f93b76be57676436a7b6134908c344a1228ae6013ddc5c8d5513",
+        "cases.json": "ea301e844c05ffaf6ca7ec0491b82d5f17f2c0823c58cba7ad7c0a2fb5085c47",
+        "design.md": "5f4018b141dffe5de06c656ad0d40f1ad1a036e166a73e37464ee3b4b707bd3a",
+        "review.md": "55634e1990e1a83d1d21002b01ca8740836699c962183096e60bf2a1ee9da420",
+        "templates/AI-USAGE.md": "33292f4115ee27393781104a96ffff81b8626e61c6abd0797dfb430302bdcb93",
+        "templates/COMPATIBILITY-RECORD.md": "c8989effa5527b907119e64027ef4fd1947a7b3c008dcdd27055e2db96a30d1b",
+        "templates/CONTRIBUTION-AUTHORIZATION.md": "a51f60bfbe9e3958bdd177a082aef96c7b53c5c18e54c791d27ad1c33eb99e35",
+        "templates/LICENSE-OPTIONS.md": "375f4fabdf488c2ca403f37a93e1a611b6cab326baf9084e1bc900f6d377aeea",
+        "templates/PROJECT-RIGHTS.md": "22328d8694c9e2871d724b1015a20c5e960214317221152534882d91de5721be",
+        "templates/content-example.md": "0850dca79992428c0008cd571ba3f6d2fc7d629218b0ef8755b41bde4afeb3ce"
+      },
+      "format_version": 1
+    }
+  },
+  "sha256": "a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a",
+  "source": {
+    "commit": "489a4ad01e36cb216b2ab6ef3d1ed7f3913ad028",
+    "files": {
+      "LICENSE.md": "agreements/yunxia-license/LICENSE.md",
+      "adoption.md": "agreements/yunxia-license/adoption.md"
+    },
+    "fixed_at": "2026-11-29T14:30:31.602364+00:00",
+    "metadata_sha256": "64be536e7cde1b637854ee9195a9ef8f80c412402fed417f2e4a2c2ba8e2643b",
+    "snapshot": {
+      "agreement": {
+        "agreement_id": "yunxia-license",
+        "base": {
+          "agreement_id": "yunxia-license",
+          "sha256": "1d29032215369e616aaf3e8cb10541a4774346870cbc4fe3ff4711e3eba91936",
+          "version": "0.9.3-draft.2"
+        },
+        "kind": "license",
+        "name": "允夏宽松许可证 / YunXia Permissive License",
+        "purpose": "为需要范围明确的中文宽松许可安排提供协议，覆盖已有正文明确涉及的内容与使用情形。",
+        "target_version": "0.9.3"
+      },
+      "dependencies": {
+        "agreements/yunxia-license/release-notes.md": "89646d414ced168c3b7566569ddf1ee4bdd97225e16a1f628bed8e9bd2d77335",
+        "docs/project-rights.md": "736c8f189b8268a26735f8cbff785c6811f30e35b67cb2e06b5ecb15d31b1056"
+      },
+      "files": {
+        "LICENSE.md": "a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a",
+        "README.md": "6fc8880892270a368aaee9d2c4071e8c0cc6abca4e1fb6c2c4011f9b0337a34e",
+        "adoption.md": "56c48fe878a9f93b76be57676436a7b6134908c344a1228ae6013ddc5c8d5513",
+        "cases.json": "ea301e844c05ffaf6ca7ec0491b82d5f17f2c0823c58cba7ad7c0a2fb5085c47",
+        "design.md": "5f4018b141dffe5de06c656ad0d40f1ad1a036e166a73e37464ee3b4b707bd3a",
+        "review.md": "55634e1990e1a83d1d21002b01ca8740836699c962183096e60bf2a1ee9da420",
+        "templates/AI-USAGE.md": "33292f4115ee27393781104a96ffff81b8626e61c6abd0797dfb430302bdcb93",
+        "templates/COMPATIBILITY-RECORD.md": "c8989effa5527b907119e64027ef4fd1947a7b3c008dcdd27055e2db96a30d1b",
+        "templates/CONTRIBUTION-AUTHORIZATION.md": "a51f60bfbe9e3958bdd177a082aef96c7b53c5c18e54c791d27ad1c33eb99e35",
+        "templates/LICENSE-OPTIONS.md": "375f4fabdf488c2ca403f37a93e1a611b6cab326baf9084e1bc900f6d377aeea",
+        "templates/PROJECT-RIGHTS.md": "22328d8694c9e2871d724b1015a20c5e960214317221152534882d91de5721be",
+        "templates/content-example.md": "0850dca79992428c0008cd571ba3f6d2fc7d629218b0ef8755b41bde4afeb3ce"
+      },
+      "format_version": 1
+    },
+    "source_sha256": "e9bf8558d9637c0c7aa9b5773719906d1402f6328b9bca82b4786fc735324a22",
+    "tag": "yunxia-license/v2026.11.29-rc.1",
+    "target_version": "0.9.3"
+  },
+  "status": "candidate",
+  "version": "2026.11.29-rc.1"
+}
