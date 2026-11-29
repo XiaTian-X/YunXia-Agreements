@@ -1,11 +1,12 @@
 # 允夏宽松许可证（YunXia Permissive License）
 
-本许可证属于允夏系列协议，协议 ID 为 `yunxia-license`。当前 0.9.3 工作草案从《允夏许可证》（YunXia License）更名而来，采用带术语解释的 Markdown 正文。11 月 29 日修订明确了首次发表与财产权再许可、后续接收者的直接许可、特定贡献组合的必要专利和第三方费用，并补充了交付、AI 产物与责任限制的边界。工作稿尚待审阅。引用[固定草案 `0.9.3-draft.2`](../../registry/yunxia-license/0.9.3-draft.2.json) 时，使用其原名、登记摘要和对应全文。
+本许可证属于允夏系列协议，协议 ID 为 `yunxia-license`。当前工作稿从《允夏许可证》（YunXia License）更名而来，采用带术语解释的 Markdown 正文，正在准备首次正式发布。工作稿尚待审阅。日期规范启用前的工作目标 `0.9.3` 保留在[协议元数据](agreement.json)中。本次正式号将在首次实际交付时按北京时间确定，参见[版本规范](../../docs/versioning.md)。引用[固定草案 `0.9.3-draft.2`](../../registry/yunxia-license/0.9.3-draft.2.json) 时，使用其原名、登记摘要和对应全文。
 
 协议定位是范围明确的中文宽松许可安排；不同内容、主体和第三方材料分别确定实际范围。其他协议是否有必要设立，应根据适用对象和条款取舍判断，不能仅为增加目录而复制本协议。
 
 - [工作正文](LICENSE.md) · [名词解释](LICENSE.md#名词解释)
 - [设计依据](design.md)
+- [发布说明草稿](release-notes.md)
 - [审阅与未决事项](review.md)
 - [人工采用指南](adoption.md)
 - [手工场景记录](cases.json)

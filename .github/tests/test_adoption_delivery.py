@@ -1,4 +1,5 @@
-"""Check the guide in the repository and in packages produced by the pinned tool."""
+"""Check working release materials in packages produced by the pinned tool."""
+from datetime import datetime, timezone
 import hashlib
 import io
 import json
@@ -8,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from urllib.parse import unquote, urlsplit
 import zipfile
 
@@ -58,7 +60,7 @@ def broken_links(document, root):
     return errors
 
 
-def freeze_fixture(repo, guide, terms):
+def freeze_fixture(repo, guide, terms, notes_path):
     from yunxia import lifecycle
     from yunxia.catalog import Catalog
 
@@ -68,10 +70,12 @@ def freeze_fixture(repo, guide, terms):
         subprocess.run(["git", "config", key, value], cwd=repo, check=True)
     subprocess.run(["git", "remote", "add", "origin", "https://github.com/fixture/repository.git"],
                    cwd=repo, check=True)
+    policy = json.loads((ROOT / "repository.json").read_bytes())["versioning"]
     (repo / "repository.json").write_text(json.dumps({
         "format_version": 1, "repository_id": FIXTURE, "migration": None,
+        "versioning": policy,
     }))
-    lifecycle.create(repo, FIXTURE, "Fixture", "Isolated package test only", terms, "1")
+    lifecycle.create(repo, FIXTURE, "Fixture", "Isolated package test only", terms, "auto")
     (repo / "agreements" / FIXTURE / "adoption.md").write_bytes(guide)
     info = lifecycle.inspect(repo, FIXTURE)
     decision = {"date": "2026-11-22", "basis": "Fictional test fixture only"}
@@ -79,13 +83,16 @@ def freeze_fixture(repo, guide, terms):
                                          reviewer="Fixture", decision="approved", open_issues=[]))
     subprocess.run(["git", "add", "--all"], cwd=repo, check=True)
     subprocess.run(["git", "commit", "--quiet", "-m", "Fictional fixture"], cwd=repo, check=True)
-    lifecycle.freeze(repo, FIXTURE, "1-rc.1", "Fixture only")
-    return Catalog(repo).select(FIXTURE, "1-rc.1"), decision
+    ref = lifecycle.freeze(repo, FIXTURE, None, notes_path.read_text(encoding="utf-8"))["frozen"]
+    return Catalog(repo).resolve(ref), decision
 
 
 class GuideDelivery(unittest.TestCase):
     def assert_documents_resolve(self, directory):
-        for name in ("adoption.md", "LICENSE.md"):
+        names = ["adoption.md", "LICENSE.md"]
+        if (directory / "notes.md").exists():
+            names.append("notes.md")
+        for name in names:
             with self.subTest(document=name, directory=directory.name):
                 self.assertEqual(broken_links(directory / name, directory), [])
 
@@ -147,15 +154,27 @@ class GuideDelivery(unittest.TestCase):
                                                  text=True).strip(), lock["commit"])
         sys.path.insert(0, str(TOOL / "tooling/src"))
         self.addCleanup(sys.path.remove, str(TOOL / "tooling/src"))
-        from yunxia import lifecycle, publication
+        from yunxia import calendar_versions, lifecycle, publication
 
         guide = (AGREEMENT / "adoption.md").read_bytes()
         terms = (AGREEMENT / "LICENSE.md").read_bytes()
+        notes_path = AGREEMENT / "release-notes.md"
+        notes = notes_path.read_bytes()
+        reviewed = lifecycle.inspect(ROOT, AGREEMENT.name)["source_snapshot"]["dependencies"]
+        self.assertEqual(reviewed[notes_path.relative_to(ROOT).as_posix()], hashlib.sha256(notes).hexdigest())
+        self.assertNotRegex(terms.decode("utf-8"), r"(?m)^版本[：:]\s*0\.9\.3\s*[（(]审阅草案[）)]")
+        # Straddle midnight in Shanghai without changing the host clock.
+        before_midnight = datetime(2026, 11, 22, 15, 59, tzinfo=timezone.utc)
+        after_midnight = datetime(2026, 11, 22, 16, 1, tzinfo=timezone.utc)
+        digest = hashlib.sha256(terms).hexdigest()
+        rc = "2026.11.22-rc.1"
+        formal = "2026.11.23"
         for channel in ("local", "zip"):
             with self.subTest(channel=channel), tempfile.TemporaryDirectory() as folder:
                 sandbox = Path(folder).resolve()
                 repo = sandbox / "repo"
-                candidate, decision = freeze_fixture(repo, guide, terms)
+                with patch.object(calendar_versions, "now", return_value=before_midnight):
+                    candidate, decision = freeze_fixture(repo, guide, terms, notes_path)
                 latest = repo / "agreements" / FIXTURE / "latest"
                 self.assertFalse(latest.exists())
                 self.assertEqual(set(candidate["files"]), PAYLOAD)
@@ -165,30 +184,38 @@ class GuideDelivery(unittest.TestCase):
                 for name, data in candidate["_payload"].items():
                     (stage / name).write_bytes(data)
                 with self.subTest(material="candidate"):
+                    record = json.loads((stage / "release.json").read_bytes())
+                    self.assertEqual((record["agreement_id"], record["version"], record["sha256"]),
+                                     (FIXTURE, rc, digest))
                     self.assertEqual((stage / "LICENSE.md").read_bytes(), terms)
                     self.assertEqual((stage / "adoption.md").read_bytes(), guide)
+                    self.assertEqual((stage / "notes.md").read_bytes(), notes)
                     self.assert_documents_resolve(stage)
 
                 publish = dict(decision, confirmed_by="Fixture", candidate_sha256=candidate["_package_sha256"])
                 delivery = sandbox / "delivery"
-                if channel == "local":
-                    lifecycle.publish(repo, FIXTURE, "1-rc.1", "1", delivery, publish)
-                else:
-                    _, assets = publication.prepare(repo, FIXTURE, "1-rc.1", "1", "github-release",
-                                                    "fixture/repository", publish)
-                    self.assertFalse(latest.exists())
-                    self.assertEqual(set(assets), {f"{FIXTURE}-1.zip"})
-                    with zipfile.ZipFile(io.BytesIO(assets[f"{FIXTURE}-1.zip"])) as archive:
-                        self.assertCountEqual(archive.namelist(), PAYLOAD | {"manifest.json"})
-                        archive.extractall(delivery)
+                with patch.object(calendar_versions, "now", return_value=after_midnight):
+                    if channel == "local":
+                        lifecycle.publish(repo, FIXTURE, rc, None, delivery, publish)
+                    else:
+                        _, assets = publication.prepare(repo, FIXTURE, rc, None, "github-release",
+                                                        "fixture/repository", publish)
+                        self.assertFalse(latest.exists())
+                        archive_name = f"{FIXTURE}-{formal}.zip"
+                        self.assertEqual(set(assets), {archive_name})
+                        with zipfile.ZipFile(io.BytesIO(assets[archive_name])) as archive:
+                            self.assertCountEqual(archive.namelist(), PAYLOAD | {"manifest.json"})
+                            archive.extractall(delivery)
                 self.assertEqual({p.name for p in delivery.iterdir()}, PAYLOAD | {"manifest.json"})
                 manifest = json.loads((delivery / "manifest.json").read_bytes())
-                self.assertEqual(manifest["agreement"]["sha256"], hashlib.sha256(terms).hexdigest())
+                self.assertEqual(manifest["agreement"], {"agreement_id": FIXTURE, "version": formal,
+                                                         "sha256": digest})
                 self.assertEqual(manifest["files"], {
                     name: hashlib.sha256((delivery / name).read_bytes()).hexdigest() for name in PAYLOAD
                 })
                 self.assertEqual((delivery / "LICENSE.md").read_bytes(), terms)
                 self.assertEqual((delivery / "adoption.md").read_bytes(), guide)
+                self.assertEqual((delivery / "notes.md").read_bytes(), notes)
                 self.assert_documents_resolve(delivery)
                 if channel == "local":
                     self.assertEqual({p.name: p.read_bytes() for p in latest.iterdir()},

@@ -19,11 +19,11 @@
 
 | 协议 | 工作正文 | 固定历史 | 正式发布 |
 | --- | --- | --- | --- |
-| [允夏宽松许可证](agreements/yunxia-license/README.md) | [0.9.3 工作草案](agreements/yunxia-license/LICENSE.md) | [三份 imported-draft](#固定历史草案) | 暂无 |
+| [允夏宽松许可证](agreements/yunxia-license/README.md) | [发布准备中的工作草案](agreements/yunxia-license/LICENSE.md) | [三份 imported-draft](#固定历史草案) | 暂无 |
 
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 
-当前工作稿的定位、目标版本、基线和审阅状态见 [协议元数据](agreements/yunxia-license/agreement.json)。设计理由见 [设计说明](agreements/yunxia-license/design.md)，未决事项见 [审阅分析](agreements/yunxia-license/review.md)，人工采用路径见 [采用指南](agreements/yunxia-license/adoption.md)。工作正文可以继续修改，不能仅凭工作版本名称把它当作固定版本引用。
+本次工作稿沿用日期规范启用前的修订基线，正式发布日期尚未预定。固定草案、候选和正式版分别按[日期版本规范](docs/versioning.md)分配编号。当前修订的范围见[发布说明草稿](agreements/yunxia-license/release-notes.md)，基线及审阅状态见[协议元数据](agreements/yunxia-license/agreement.json)。设计理由见[设计说明](agreements/yunxia-license/design.md)，未决事项见[审阅分析](agreements/yunxia-license/review.md)，人工采用路径见[采用指南](agreements/yunxia-license/adoption.md)。
 
 ## 固定历史草案
 

@@ -21,7 +21,8 @@
   "recommended": null,
   "review": null,
   "review_dependencies": [
-    "docs/project-rights.md"
+    "docs/project-rights.md",
+    "agreements/yunxia-license/release-notes.md"
   ],
   "stage": "draft",
   "target_version": "0.9.3"

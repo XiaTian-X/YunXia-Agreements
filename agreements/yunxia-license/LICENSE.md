@@ -1,6 +1,6 @@
 # 允夏宽松许可证（YunXia Permissive License）
 
-版本：0.9.3（审阅草案）
+确切版本见随附的许可声明，可与固定版本登记核对。正式交付包的 `manifest.json` 在 `agreement` 字段列出协议 ID、版本号和正文摘要。
 
 ## 名词解释
 
