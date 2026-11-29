@@ -19,11 +19,11 @@
 
 | 协议 | 工作正文 | 固定历史 | 正式发布 |
 | --- | --- | --- | --- |
-| [允夏宽松许可证](agreements/yunxia-license/README.md) | [发布准备中的工作草案](agreements/yunxia-license/LICENSE.md) | [`2026.11.29-draft.1`](registry/yunxia-license/2026.11.29-draft.1.json) | 暂无 |
+| [允夏宽松许可证](agreements/yunxia-license/README.md) | [本轮定稿](agreements/yunxia-license/LICENSE.md) | [`2026.11.29-draft.1`](registry/yunxia-license/2026.11.29-draft.1.json) | 暂无 |
 
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 
-本次工作稿沿用日期规范启用前的修订基线，正式发布日期尚未预定。固定草案、候选和正式版分别按[日期版本规范](docs/versioning.md)分配编号。当前修订的范围见[发布说明草稿](agreements/yunxia-license/release-notes.md)，基线及审阅状态见[协议元数据](agreements/yunxia-license/agreement.json)。设计理由见[设计说明](agreements/yunxia-license/design.md)，未决事项见[审阅分析](agreements/yunxia-license/review.md)，人工采用路径见[采用指南](agreements/yunxia-license/adoption.md)。
+本次工作稿沿用日期规范启用前的修订基线，正式发布日期尚未预定。固定草案、候选和正式版分别按[日期版本规范](docs/versioning.md)分配编号。当前修订的范围见[版本说明](agreements/yunxia-license/release-notes.md)，基线及审阅状态见[协议元数据](agreements/yunxia-license/agreement.json)。设计理由见[设计说明](agreements/yunxia-license/design.md)，未决事项见[审阅分析](agreements/yunxia-license/review.md)，人工采用路径见[采用指南](agreements/yunxia-license/adoption.md)。
 
 ## 固定历史草案
 
@@ -34,7 +34,7 @@ git show yunxia-license/v2026.11.29-draft.1:agreements/yunxia-license/LICENSE.md
 git show yunxia-license/v2026.11.29-draft.1:agreements/yunxia-license/release-notes.md
 ```
 
-本次登记为 `fixed-draft`，材料的自我授权仍待有权主体确认。`agreements/<协议ID>/latest/` 在该协议完成正式交付后由工具同步。
+这份登记当时的身份为 `fixed-draft`。后续定稿的授权限定于[本次确认范围](agreements/yunxia-license/review.md#distribution-confirmation)，历史草案沿用其原有依据。`agreements/<协议ID>/latest/` 在该协议完成正式交付后由工具同步。
 
 以下三份迁入的草案保留 `imported-draft` 身份。正文链接指向各自登记的 Git 提交。
 
@@ -85,4 +85,4 @@ Agent 可以从初步目标参与立项、起草、修改、实质审阅和已�
 
 ## 来源与范围
 
-本仓库自身的正式采用及完整权属仍待确认，详见 [来源与范围](docs/project-rights.md)。协议的发行、工具安装和技术检查不替代具体项目的真实采用确认。
+此次材料授权限于正文、六份模板、指南说明、四段示例和版本说明，详见[来源与范围](docs/project-rights.md)。协议的发行、工具安装和技术检查不替代具体项目的真实采用确认。
