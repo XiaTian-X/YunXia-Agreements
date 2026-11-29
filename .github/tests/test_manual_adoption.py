@@ -65,6 +65,48 @@ class ManualAdoption(unittest.TestCase):
         self.assertIn("版本", mirror)
         self.assertRegex(mirror, r"完整正式包[^。]*分发依据[^。]*notes\.md")
 
+    def test_copied_formal_only_notices_start_when_the_complete_release_is_public(self):
+        lines = (ROOT / "docs/project-rights.md").read_text(encoding="utf-8").splitlines()
+        formal_only = next(line.split("|")[2].strip() for line in lines if line.startswith("| 仅首次正式版 |"))
+        for material in ("正文文书", "模板"):
+            with self.subTest(material=material):
+                notice = next(line for line in lines if line.startswith("- " + material + "："))
+                # A reader can have this notice from a public tag before the ZIP is public.
+                notice, fields_filled = re.subn(r"［[^］]*版本身份[^］]*］", formal_only, notice)
+                self.assertEqual(fields_filled, 1)
+                trigger = next((s for s in notice.split("。") if "首次公开可取" in s), "")
+                for condition in ("指定 GitHub Release", "候选", "相符", "完整", "附件", "生效"):
+                    self.assertIn(condition, trigger)
+
+    def test_release_notes_notice_matches_each_github_copy_and_its_timing(self):
+        policy = (ROOT / "docs/project-rights.md").read_text(encoding="utf-8")
+        notice = next(line for line in policy.splitlines() if line.startswith("- 版本说明："))
+        phases = (
+            ("获准准备", ("全文", "Release 草稿", "notes.md", "ZIP", "上传")),
+            ("首次正式版公开", ("Release 页面", "展示全文", "notes.md", "随正式包")),
+            ("登记回执后", ("原样", "latest/notes.md", "推送", "单独")),
+            ("提前公开", ("原件", "登记", "历史", "确认记录")),
+        )
+        for phase, uses in phases:
+            with self.subTest(phase=phase):
+                sentence = next((s for s in notice.split("。") if phase in s), "")
+                for use in uses:
+                    self.assertIn(use, sentence)
+
+    def test_cross_day_guidance_distinguishes_reserved_and_delivered_candidates(self):
+        policy = (ROOT / "docs/project-rights.md").read_text(encoding="utf-8")
+        scenarios = (
+            ("未绑定目标日且未预留正式号", ("沿用原候选", "实际交付", "北京时间")),
+            ("已绑定目标日或已预留正式号", ("仍未实际交付", "保留", "重新审阅", "冻结", "新候选", "新的发布决定")),
+            ("次日仅补验", ("已实际交付", "沿用原候选", "原正式号")),
+        )
+        for scenario, outcome in scenarios:
+            with self.subTest(scenario=scenario):
+                rule = next((line for line in policy.splitlines() if scenario in line), "")
+                for requirement in outcome:
+                    self.assertIn(requirement, rule)
+        self.assertRegex(policy, r"发布决定[^。]*候选包摘要[^。]*正式 ZIP 生成后[^。]*附件摘要")
+
     def test_release_notes_disclose_the_irrevocability_limit(self):
         notes = (AGREEMENT / "release-notes.md").read_text(encoding="utf-8")
         self.assertRegex(notes, r"权利存续[^。]*不得单方撤销[^。]*有效[^。]*强制[^。]*除外")
@@ -95,6 +137,14 @@ class ManualAdoption(unittest.TestCase):
         self.assertRegex(example, r"授予[^。]*他人[^。]*实施[^。]*新增")
         self.assertRegex(example, r"有权[^。]*免费[^。]*明确[^。]*自行承担")
         self.assertRegex(example, r"固定费用[^。]*不[^。]*排除")
+
+    def test_provisional_fee_summary_preserves_selected_version_conditions(self):
+        template = (AGREEMENT / "templates/CONTRIBUTION-AUTHORIZATION.md").read_text(encoding="utf-8")
+        # A contributor may copy this sentence without the dated per-device example.
+        sentence = next((s for s in template.split("。") if "临时保护期" in s and "零计收" in s), "")
+        self.assertIn("法定专利申请临时保护期内", sentence)
+        self.assertRegex(sentence, r"该许可人[^。]*所选版本授权相应内容之日起[^。]*实施")
+        self.assertRegex(sentence, r"有权按所选版本[^。]*专利授权与共同安排[^。]*条件处分[^。]*部分按零计收")
 
     def test_review_snapshot_includes_material_reuse_rules(self):
         policy = Path("docs/project-rights.md")
