@@ -29,6 +29,42 @@ class ManualAdoption(unittest.TestCase):
         self.assertRegex(choices["仅首次正式版"], r"仅[^。]*由[^。]*候选版[^。]*首次正式版")
         self.assertRegex(choices["两者均适用"], r"适用[^。]*候选版[^。]*首次正式版")
 
+    def test_confirming_facts_leaves_pending_permissions_open(self):
+        policy = (ROOT / "docs/project-rights.md").read_text(encoding="utf-8")
+        # The signer confirms the creation history and channel while the rights
+        # to an excerpt remain unresolved. No grant for that excerpt follows.
+        rule = next((p for p in policy.split("\n\n") if "待核项" in p and "渠道" in p), "")
+        self.assertRegex(rule, r"只确认[^。]*事实")
+        self.assertRegex(rule, r"已核实[^。]*范围[^。]*许可[^。]*生效")
+        self.assertRegex(rule, r"待核项[^。]*另行确认")
+
+    def test_final_guide_examples_and_notes_have_traceable_grants(self):
+        policy = (ROOT / "docs/project-rights.md").read_text(encoding="utf-8")
+        # Follow the notice for each deliverable after attribution has changed
+        # the guide, or the permission summary has changed the package notes.
+        notices = dict(re.findall(r"^- ([^：]+)：(.+)$", policy, re.M))
+        for label, grant in (("指南", "CC BY 4.0"), ("指南示例", "CC0 1.0"),
+                             ("版本说明", "notes.md")):
+            with self.subTest(material=label):
+                notice = notices.get(label, "")
+                self.assertIn("首次正式版公开", notice)
+                self.assertIn(grant, notice)
+        final = next((p for p in policy.split("\n\n") if "四段示例" in p and "摘要" in p), "")
+        for scope in ("正文", "模板", "指南", "版本说明"):
+            self.assertIn(scope, final)
+        self.assertRegex(final, r"改后[^。]*摘要[^。]*确认")
+        self.assertRegex(policy, r"更换候选[^。]*摘要相同[^。]*另行确认")
+
+    def test_first_push_and_later_complete_mirror_are_separate_scopes(self):
+        policy = (ROOT / "docs/project-rights.md").read_text(encoding="utf-8")
+        first_push = next((p for p in policy.split("\n\n") if "推送前" in p), "")
+        self.assertIn("提前公开许可", first_push)
+        for exposed in ("release-notes.md", "登记", "提交历史", "标签"):
+            self.assertIn(exposed, first_push)
+        mirror = next((p for p in policy.split("\n\n") if "运营者" in p and "镜像" in p), "")
+        self.assertIn("版本", mirror)
+        self.assertRegex(mirror, r"完整正式包[^。]*分发依据[^。]*notes\.md")
+
     def test_release_notes_disclose_the_irrevocability_limit(self):
         notes = (AGREEMENT / "release-notes.md").read_text(encoding="utf-8")
         self.assertRegex(notes, r"权利存续[^。]*不得单方撤销[^。]*有效[^。]*强制[^。]*除外")
@@ -39,6 +75,26 @@ class ManualAdoption(unittest.TestCase):
         instructions = guide.split('<a id="scope-statements"></a>', 1)[1].split("| 用途 |", 1)[0]
         self.assertRegex(instructions, r"MIT[^。]*(?:无|没有)[^。]*版本号[^。]*名称[^。]*全文")
         self.assertRegex(instructions, r"允夏[^。]*协议 ID[^。]*版本[^。]*SHA-256")
+
+    def test_manual_delivery_can_satisfy_section_five_without_a_tool_digest(self):
+        guide = (AGREEMENT / "adoption.md").read_text(encoding="utf-8")
+        instructions = guide.split('<a id="scope-statements"></a>', 1)[1].split("| 用途 |", 1)[0]
+        # A reader using the packaged guide can identify what must travel with a
+        # copy, even when publishing manually without the registry reference.
+        delivery = next((p for p in instructions.split("\n\n") if "手工交付" in p), "")
+        for field in ("权利声明", "署名", "名称", "确切版本", "全文"):
+            self.assertIn(field, delivery)
+        self.assertRegex(delivery, r"未另列[^。]*协议 ID[^。]*SHA-256[^。]*不构成违反")
+
+    def test_patent_check_covers_royalties_from_downstream_manufacturing(self):
+        template = (AGREEMENT / "templates/CONTRIBUTION-AUTHORIZATION.md").read_text(encoding="utf-8")
+        # The upstream contract charges the contributor per device, although
+        # granting the license alone incurs no fee. Check the two qualifications
+        # for including the claim, and the treatment of non-incremental costs.
+        example = next((p for p in template.split("\n\n") if "设备" in p and "对价" in p), "")
+        self.assertRegex(example, r"授予[^。]*他人[^。]*实施[^。]*新增")
+        self.assertRegex(example, r"有权[^。]*免费[^。]*明确[^。]*自行承担")
+        self.assertRegex(example, r"固定费用[^。]*不[^。]*排除")
 
     def test_review_snapshot_includes_material_reuse_rules(self):
         policy = Path("docs/project-rights.md")
