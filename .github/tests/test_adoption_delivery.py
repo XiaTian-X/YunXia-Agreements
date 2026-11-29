@@ -126,6 +126,18 @@ class GuideDelivery(unittest.TestCase):
             for name in ("LICENSE.md", "adoption.md"):
                 (draft / name).write_bytes((AGREEMENT / name).read_bytes())
             self.assert_documents_resolve(draft)
+            guide = (draft / "adoption.md").read_text(encoding="utf-8")
+            examples = guide.split('<a id="scope-statements"></a>', 1)[1]
+            table = next(block for block in examples.split("\n\n") if block.startswith("|"))
+            rows = {}
+            for line in table.splitlines()[2:]:
+                purpose, statement = (cell.strip() for cell in line.strip("|").split("|"))
+                rows[purpose] = statement
+            self.assertEqual(set(rows), {"项目", "知识内容", "贡献", "独立备选许可"})
+            for purpose, statement in rows.items():
+                with self.subTest(statement=purpose):
+                    self.assertRegex(statement, r"［[^］]*(?:主体|授权人)[^］]*］")
+                    self.assertRegex(statement, r"［[^］]*日期[^］]*］")
 
     def test_guide_survives_candidate_and_each_delivery_channel(self):
         lock = json.loads((ROOT / "toolchain.lock.json").read_bytes())

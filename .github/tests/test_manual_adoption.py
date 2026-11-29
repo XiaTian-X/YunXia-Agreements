@@ -12,6 +12,43 @@ AGREEMENT = ROOT / "agreements/yunxia-license"
 
 
 class ManualAdoption(unittest.TestCase):
+    def test_copied_declaration_separates_selected_and_reserved_material(self):
+        # Fill only the block that a project would copy into its deliverable.
+        # Its grant must still identify the selected material without its source table.
+        templates = ("content-example.md", "CONTRIBUTION-AUTHORIZATION.md")
+        for filename in templates:
+            with self.subTest(template=filename):
+                text = (AGREEMENT / "templates" / filename).read_text(encoding="utf-8")
+                declaration = "\n".join(line[2:] for line in text.splitlines() if line.startswith("> "))
+                inputs = {
+                    "有权主体|授权人": "示例作者",
+                    "日期": "2026-11-29",
+                    "选入|选为": "示例教材第 1 版第 2 章正文",
+                    "待核": "作者保留的插画、待核的封面及另行许可的附图",
+                    "相应许可|各自的许可": "附图的原许可及图注",
+                    "全文": "随书附录一",
+                }
+                if filename == "CONTRIBUTION-AUTHORIZATION.md":
+                    inputs["目标项目"] = "示例教材项目的贡献记录 12"
+                for prompt, value in inputs.items():
+                    # Use the field's purpose, not its exact display text or position.
+                    slots = [s for s in re.findall(r"［([^］]+)］", declaration) if re.search(prompt, s)]
+                    self.assertEqual(len(slots), 1, (filename, prompt))
+                    declaration = declaration.replace("［" + slots[0] + "］", value, 1)
+                self.assertNotIn("［", declaration)
+                self.assertRegex(declaration, r"仅[^。]*示例教材第 1 版第 2 章正文[^。]*《允夏许可证》")
+                self.assertRegex(declaration, r"排除[^。]*作者保留的插画、待核的封面及另行许可的附图")
+
+    def test_adjacent_fillable_fields_have_markdown_separators(self):
+        raw_field = re.compile(r"^[^\s|#>*-][^：\n]{0,50}：\s*［")
+        for filename in ("PROJECT-RIGHTS.md", "CONTRIBUTION-AUTHORIZATION.md", "content-example.md"):
+            lines = (AGREEMENT / "templates" / filename).read_text(encoding="utf-8").splitlines()
+            for n, (first, second) in enumerate(zip(lines, lines[1:]), 1):
+                if raw_field.match(first) and raw_field.match(second):
+                    with self.subTest(template=filename, line=n):
+                        self.assertTrue(first.endswith(("  ", "\\", "<br>", "<br/>", "<br />")),
+                                        "Adjacent unmarked fields render as one paragraph")
+
     def test_working_text_and_guide_identify_current_license(self):
         metadata = json.loads((AGREEMENT / "agreement.json").read_bytes())
         names = metadata["name"].split(" / ")

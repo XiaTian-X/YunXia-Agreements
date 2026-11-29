@@ -6,6 +6,6 @@
 
 [来源索引](provenance.json) 指向原始记录与 [迁移清单](../provenance/repository-migration.json)。原有制作来源、权属和引用范围中的未知事项继续保留，不能因拆仓、检查通过或新的显示名称而改写。研究中引用其他协议或官方资料，不表示那些材料按允夏协议授权。
 
-本次拟分发的正文、采用指南、仓库模板与生成文件分别核对。[0.9.3 草案审阅记录](../agreements/yunxia-license/review.md#release-source-audit)列明已核实的历史原件、尚缺的分发依据及需要权利人确认的范围。
+本次拟分发的正文、采用指南、仓库模板与生成文件分别核对。[0.9.3 草案审阅记录](../agreements/yunxia-license/review.md#release-source-audit)列明已核实的历史原件。[待确认声明](../agreements/yunxia-license/review.md#distribution-confirmation)按材料列出本次修订后需要权利人补充的权限和分发范围。
 
 公开记录只保存必要说明和来源定位。私人合同、凭证、账户信息及完整提示词不自动进入公开正文、审阅记录或发布附件。
