@@ -19,7 +19,7 @@
 
 | 协议 | 工作正文 | 固定历史 | 正式发布 |
 | --- | --- | --- | --- |
-| [允夏宽松许可证](agreements/yunxia-license/README.md) | [发布准备中的工作草案](agreements/yunxia-license/LICENSE.md) | [三份 imported-draft](#固定历史草案) | 暂无 |
+| [允夏宽松许可证](agreements/yunxia-license/README.md) | [发布准备中的工作草案](agreements/yunxia-license/LICENSE.md) | [`2026.11.29-draft.1`](registry/yunxia-license/2026.11.29-draft.1.json) | 暂无 |
 
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 
@@ -27,9 +27,16 @@
 
 ## 固定历史草案
 
-每份协议的最新正式发布副本位于 `agreements/<协议ID>/latest/`，由发布工具在完成正式发布后同步。当前仅有草案，试用请使用下表的固定版本。
+当前固定草案是《允夏宽松许可证》[`2026.11.29-draft.1`](registry/yunxia-license/2026.11.29-draft.1.json)，协议 ID 为 `yunxia-license`，正文 SHA-256 为 `b54233bbd3bddd2c7d465286f25e65c616b496d0ba85d570b0ac6fce1b44ee8a`。在含本地标签的仓库中，可用以下命令查看这次固定的正文和版本说明：
 
-以下版本均保留 `imported-draft` 身份，未记录正式发布。正文链接指向 registry 已绑定的完整 Git 提交；原始名称、字节和摘要保持不变。
+```bash
+git show yunxia-license/v2026.11.29-draft.1:agreements/yunxia-license/LICENSE.md
+git show yunxia-license/v2026.11.29-draft.1:agreements/yunxia-license/release-notes.md
+```
+
+本次登记为 `fixed-draft`，材料的自我授权仍待有权主体确认。`agreements/<协议ID>/latest/` 在该协议完成正式交付后由工具同步。
+
+以下三份迁入的草案保留 `imported-draft` 身份。正文链接指向各自登记的 Git 提交。
 
 | 固定版本 | 历史名称 | 原始正文 | 版本登记 |
 | --- | --- | --- | --- |
