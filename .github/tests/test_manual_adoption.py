@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import unittest
 
 
@@ -12,6 +13,17 @@ AGREEMENT = ROOT / "agreements/yunxia-license"
 
 
 class ManualAdoption(unittest.TestCase):
+    def test_review_snapshot_includes_material_reuse_rules(self):
+        policy = Path("docs/project-rights.md")
+        entry = ROOT / ".yunxia-tool/tooling/yunxia.py"
+        result = subprocess.check_output(
+            [sys.executable, "-B", str(entry), "agreement", "--repository", str(ROOT),
+             "inspect", "--id", "yunxia-license"], cwd=ROOT
+        )
+        snapshot = json.loads(result)["source_snapshot"]
+        self.assertEqual(snapshot["dependencies"][policy.as_posix()],
+                         hashlib.sha256((ROOT / policy).read_bytes()).hexdigest())
+
     def test_copied_declaration_separates_selected_and_reserved_material(self):
         # Fill only the block that a project would copy into its deliverable.
         # Its grant must still identify the selected material without its source table.

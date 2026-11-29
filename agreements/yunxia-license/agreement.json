@@ -20,6 +20,9 @@
   "purpose": "为需要范围明确的中文宽松许可安排提供协议，覆盖已有正文明确涉及的内容与使用情形。",
   "recommended": null,
   "review": null,
+  "review_dependencies": [
+    "docs/project-rights.md"
+  ],
   "stage": "draft",
   "target_version": "0.9.3"
 }
