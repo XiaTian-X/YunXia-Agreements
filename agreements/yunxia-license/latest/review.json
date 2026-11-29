@@ -1,0 +1,41 @@
+{
+  "basis": "夏Xià以个人身份确认五类材料各自的授权、署名、生效安排和例外，经本人核对，除已标明的引用外未发现其他已知外来段落。按其委托对最终材料执行审阅和独立复核，核对九节条款及术语、四段示例原文、六份模板、历史版本引用、隔离交付链接和已审版本说明。批准本次材料用于本地冻结候选。首次推送范围及 GitHub 正式发布另行确认。",
+  "date": "2026-11-29",
+  "decision": "approved",
+  "open_issues": [],
+  "reviewer": "Codex（受夏Xià委托审阅）",
+  "source_sha256": "e9bf8558d9637c0c7aa9b5773719906d1402f6328b9bca82b4786fc735324a22",
+  "source_snapshot": {
+    "agreement": {
+      "agreement_id": "yunxia-license",
+      "base": {
+        "agreement_id": "yunxia-license",
+        "sha256": "1d29032215369e616aaf3e8cb10541a4774346870cbc4fe3ff4711e3eba91936",
+        "version": "0.9.3-draft.2"
+      },
+      "kind": "license",
+      "name": "允夏宽松许可证 / YunXia Permissive License",
+      "purpose": "为需要范围明确的中文宽松许可安排提供协议，覆盖已有正文明确涉及的内容与使用情形。",
+      "target_version": "0.9.3"
+    },
+    "dependencies": {
+      "agreements/yunxia-license/release-notes.md": "89646d414ced168c3b7566569ddf1ee4bdd97225e16a1f628bed8e9bd2d77335",
+      "docs/project-rights.md": "736c8f189b8268a26735f8cbff785c6811f30e35b67cb2e06b5ecb15d31b1056"
+    },
+    "files": {
+      "LICENSE.md": "a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a",
+      "README.md": "6fc8880892270a368aaee9d2c4071e8c0cc6abca4e1fb6c2c4011f9b0337a34e",
+      "adoption.md": "56c48fe878a9f93b76be57676436a7b6134908c344a1228ae6013ddc5c8d5513",
+      "cases.json": "ea301e844c05ffaf6ca7ec0491b82d5f17f2c0823c58cba7ad7c0a2fb5085c47",
+      "design.md": "5f4018b141dffe5de06c656ad0d40f1ad1a036e166a73e37464ee3b4b707bd3a",
+      "review.md": "55634e1990e1a83d1d21002b01ca8740836699c962183096e60bf2a1ee9da420",
+      "templates/AI-USAGE.md": "33292f4115ee27393781104a96ffff81b8626e61c6abd0797dfb430302bdcb93",
+      "templates/COMPATIBILITY-RECORD.md": "c8989effa5527b907119e64027ef4fd1947a7b3c008dcdd27055e2db96a30d1b",
+      "templates/CONTRIBUTION-AUTHORIZATION.md": "a51f60bfbe9e3958bdd177a082aef96c7b53c5c18e54c791d27ad1c33eb99e35",
+      "templates/LICENSE-OPTIONS.md": "375f4fabdf488c2ca403f37a93e1a611b6cab326baf9084e1bc900f6d377aeea",
+      "templates/PROJECT-RIGHTS.md": "22328d8694c9e2871d724b1015a20c5e960214317221152534882d91de5721be",
+      "templates/content-example.md": "0850dca79992428c0008cd571ba3f6d2fc7d629218b0ef8755b41bde4afeb3ce"
+    },
+    "format_version": 1
+  }
+}

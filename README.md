@@ -17,13 +17,13 @@
 
 ## 当前协议
 
-| 协议 | 工作正文 | 本地冻结候选 | 正式发布 |
+| 协议 | 正式版正文 | 来源候选 | 正式发布 |
 | --- | --- | --- | --- |
-| [允夏宽松许可证](agreements/yunxia-license/README.md) | [本轮定稿](agreements/yunxia-license/LICENSE.md) | [`2026.11.29-rc.1`](registry/yunxia-license/2026.11.29-rc.1.json) | 暂无 |
+| [允夏宽松许可证](agreements/yunxia-license/README.md) | [`2026.11.29` 正文](https://github.com/XiaTian-X/YunXia-Agreements/blob/yunxia-license/v2026.11.29/agreements/yunxia-license/LICENSE.md) | [`2026.11.29-rc.1`](registry/yunxia-license/2026.11.29-rc.1.json) | [`2026.11.29` 发布页与下载](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.11.29) |
 
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 
-本次工作稿沿用日期规范启用前的修订基线，正式发布日期尚未预定。固定草案、候选和正式版分别按[日期版本规范](docs/versioning.md)分配编号。当前修订的范围见[版本说明](agreements/yunxia-license/release-notes.md)，基线及审阅状态见[协议元数据](agreements/yunxia-license/agreement.json)。设计理由见[设计说明](agreements/yunxia-license/design.md)，未决事项见[审阅分析](agreements/yunxia-license/review.md)，人工采用路径见[采用指南](agreements/yunxia-license/adoption.md)。
+首个正式版于北京时间 2026 年 11 月 29 日公开。可在[发布登记及回执](registry/yunxia-license/2026.11.29.json)核对附件 SHA-256，在[最新正式版目录](agreements/yunxia-license/latest/)查阅包内的[版本说明](agreements/yunxia-license/latest/notes.md)和[采用指南](agreements/yunxia-license/latest/adoption.md)。版本编号见[日期版本规范](docs/versioning.md)，设计与审阅依据见[设计说明](agreements/yunxia-license/design.md)和[审阅记录](agreements/yunxia-license/review.md)。
 
 ## 固定历史草案
 

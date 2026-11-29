@@ -28,7 +28,17 @@
     },
     "manifest_sha256": "3f74662ba45531e8d3a99bb3b97e8bb123cb127f3f99aa5a30c9dd45ee0db36a",
     "method": "github-release",
-    "state": "prepared"
+    "receipt": {
+      "assets": {
+        "yunxia-license-2026.11.29.zip": "6b3568894be8dabfacb8a406e3918667c57f71f3e1cfd52049ff3089a8249ce5"
+      },
+      "delivered_at": "2026-11-29T14:40:52.000000+00:00",
+      "release_id": 462418390,
+      "tag_commit": "489a4ad01e36cb216b2ab6ef3d1ed7f3913ad028",
+      "url": "https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.11.29",
+      "verified_at": "2026-11-29T14:40:58.923117+00:00"
+    },
+    "state": "published"
   },
   "review": {
     "basis": "夏Xià以个人身份确认五类材料各自的授权、署名、生效安排和例外，经本人核对，除已标明的引用外未发现其他已知外来段落。按其委托对最终材料执行审阅和独立复核，核对九节条款及术语、四段示例原文、六份模板、历史版本引用、隔离交付链接和已审版本说明。批准本次材料用于本地冻结候选。首次推送范围及 GitHub 正式发布另行确认。",
@@ -117,6 +127,6 @@
     "tag": "yunxia-license/v2026.11.29",
     "target_version": "0.9.3"
   },
-  "status": "prepared",
+  "status": "released",
   "version": "2026.11.29"
 }
