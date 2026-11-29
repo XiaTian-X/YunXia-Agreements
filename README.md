@@ -52,7 +52,7 @@ git diff \
   cc76cb61f05c48f51e22f67af3660b261d213e32:releases/yunxia-license/0.9.3-draft.2/text.txt
 ```
 
-拆仓后的日常变化可在本仓库的 [提交记录](https://github.com/XiaTian-X/YunXia-Agreements/commits/main/) 查看，固定候选或正式版本则按各自协议标签比较。当前未创建这类发布标签，不用迁移分支代替协议版本。
+拆仓后的日常变化见[提交记录](https://github.com/XiaTian-X/YunXia-Agreements/commits/main/)。首个正式版的标签为 `yunxia-license/v2026.11.29`，来源候选的标签为 `yunxia-license/v2026.11.29-rc.1`。
 
 ## 开始维护
 
