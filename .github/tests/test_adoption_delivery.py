@@ -60,9 +60,8 @@ def broken_links(document, root):
     return errors
 
 
-def freeze_fixture(repo, guide, terms, notes_path):
+def review_fixture(repo, guide, terms, notes):
     from yunxia import lifecycle
-    from yunxia.catalog import Catalog
 
     subprocess.run(["git", "init", "--quiet", "-b", "main", str(repo)], check=True)
     for key, value in (("user.name", "Fixture"), ("user.email", "fixture@example.test"),
@@ -76,15 +75,21 @@ def freeze_fixture(repo, guide, terms, notes_path):
         "versioning": policy,
     }))
     lifecycle.create(repo, FIXTURE, "Fixture", "Isolated package test only", terms, "auto")
-    (repo / "agreements" / FIXTURE / "adoption.md").write_bytes(guide)
+    folder = repo / "agreements" / FIXTURE
+    (folder / "adoption.md").write_bytes(guide)
+    notes_path = folder / "release-notes.md"
+    notes_path.write_bytes(notes)
+    metadata_path = folder / "agreement.json"
+    metadata = json.loads(metadata_path.read_bytes())
+    metadata["review_dependencies"] = [notes_path.relative_to(repo).as_posix()]
+    metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
     info = lifecycle.inspect(repo, FIXTURE)
     decision = {"date": "2026-11-22", "basis": "Fictional test fixture only"}
     lifecycle.review(repo, FIXTURE, dict(decision, source_sha256=info["source_sha256"],
                                          reviewer="Fixture", decision="approved", open_issues=[]))
     subprocess.run(["git", "add", "--all"], cwd=repo, check=True)
     subprocess.run(["git", "commit", "--quiet", "-m", "Fictional fixture"], cwd=repo, check=True)
-    ref = lifecycle.freeze(repo, FIXTURE, None, notes_path.read_text(encoding="utf-8"))["frozen"]
-    return Catalog(repo).resolve(ref), decision
+    return decision
 
 
 class GuideDelivery(unittest.TestCase):
@@ -115,6 +120,22 @@ class GuideDelivery(unittest.TestCase):
         for rel in files.decode().rstrip("\0").split("\0"):
             with self.subTest(document=rel):
                 self.assertEqual(broken_links(ROOT / rel, ROOT), [])
+
+    def test_git_preserves_reviewed_and_latest_notes_bytes(self):
+        notes = b"Reviewed release notes\r\n"
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            subprocess.run(["git", "init", "--quiet"], cwd=repo, check=True)
+            (repo / ".gitattributes").write_bytes((ROOT / ".gitattributes").read_bytes())
+            git = ["git", "-c", "core.autocrlf=true", "-c", "core.attributesFile=/dev/null"]
+            for name in ("release-notes.md", "latest/notes.md"):
+                path = AGREEMENT.relative_to(ROOT) / name
+                with self.subTest(path=path):
+                    (repo / path).parent.mkdir(parents=True, exist_ok=True)
+                    (repo / path).write_bytes(notes)
+                    subprocess.run([*git, "add", "--", path], cwd=repo, check=True)
+                    staged = subprocess.check_output([*git, "show", ":" + path.as_posix()], cwd=repo)
+                    self.assertEqual(staged, notes)
 
     def test_rejects_missing_file_fragment_and_escape(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -155,6 +176,8 @@ class GuideDelivery(unittest.TestCase):
         sys.path.insert(0, str(TOOL / "tooling/src"))
         self.addCleanup(sys.path.remove, str(TOOL / "tooling/src"))
         from yunxia import calendar_versions, lifecycle, publication
+        from yunxia.catalog import Catalog
+        from yunxia.common import CatalogError
 
         guide = (AGREEMENT / "adoption.md").read_bytes()
         terms = (AGREEMENT / "LICENSE.md").read_bytes()
@@ -174,7 +197,18 @@ class GuideDelivery(unittest.TestCase):
                 sandbox = Path(folder).resolve()
                 repo = sandbox / "repo"
                 with patch.object(calendar_versions, "now", return_value=before_midnight):
-                    candidate, decision = freeze_fixture(repo, guide, terms, notes_path)
+                    decision = review_fixture(repo, guide, terms, notes)
+                    with self.assertRaises(CatalogError) as rejected:
+                        lifecycle.freeze(repo, FIXTURE, None, "Other notes from the same release folder.")
+                    self.assertEqual(rejected.exception.code, "REVIEWED_NOTES_MISMATCH")
+                    self.assertEqual(subprocess.check_output(["git", "tag", "--list"], cwd=repo), b"")
+                    self.assertFalse(list((repo / "registry" / FIXTURE).glob("*.json")))
+                    ref = lifecycle.freeze(repo, FIXTURE, None, notes.decode("utf-8"))["frozen"]
+                    candidate = Catalog(repo).resolve(ref)
+                dependency = f"agreements/{FIXTURE}/release-notes.md"
+                reviewed_digest = candidate["review"]["source_snapshot"]["dependencies"][dependency]
+                self.assertEqual(reviewed_digest, hashlib.sha256(notes).hexdigest())
+                self.assertEqual(candidate["files"]["notes.md"], reviewed_digest)
                 latest = repo / "agreements" / FIXTURE / "latest"
                 self.assertFalse(latest.exists())
                 self.assertEqual(set(candidate["files"]), PAYLOAD)
@@ -213,6 +247,7 @@ class GuideDelivery(unittest.TestCase):
                 self.assertEqual(manifest["files"], {
                     name: hashlib.sha256((delivery / name).read_bytes()).hexdigest() for name in PAYLOAD
                 })
+                self.assertEqual(manifest["files"]["notes.md"], reviewed_digest)
                 self.assertEqual((delivery / "LICENSE.md").read_bytes(), terms)
                 self.assertEqual((delivery / "adoption.md").read_bytes(), guide)
                 self.assertEqual((delivery / "notes.md").read_bytes(), notes)

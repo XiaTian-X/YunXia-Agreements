@@ -13,6 +13,33 @@ AGREEMENT = ROOT / "agreements/yunxia-license"
 
 
 class ManualAdoption(unittest.TestCase):
+    def test_self_license_notices_identify_the_selected_stage(self):
+        policy = (ROOT / "docs/project-rights.md").read_text(encoding="utf-8")
+        # The two stages can have identical text. The grant needs to identify
+        # which stage applies and where the specified candidate can be found.
+        for role in ("正文文书", "模板"):
+            with self.subTest(role=role):
+                notice = next(line for line in policy.splitlines() if line.startswith("- " + role + "："))
+                self.assertRegex(notice, r"［[^］]*版本身份[^］]*］")
+                self.assertRegex(notice, r"［[^］]*确认记录[^］]*］")
+        choices = dict(re.findall(r"^\| (仅候选版|仅首次正式版|两者均适用) \| (.+?) \|$", policy, re.M))
+        self.assertEqual(set(choices), {"仅候选版", "仅首次正式版", "两者均适用"})
+        self.assertNotIn("正式版", choices["仅候选版"])
+        self.assertRegex(choices["仅候选版"], r"仅[^。]*候选版")
+        self.assertRegex(choices["仅首次正式版"], r"仅[^。]*由[^。]*候选版[^。]*首次正式版")
+        self.assertRegex(choices["两者均适用"], r"适用[^。]*候选版[^。]*首次正式版")
+
+    def test_release_notes_disclose_the_irrevocability_limit(self):
+        notes = (AGREEMENT / "release-notes.md").read_text(encoding="utf-8")
+        self.assertRegex(notes, r"权利存续[^。]*不得单方撤销[^。]*有效[^。]*强制[^。]*除外")
+
+    def test_guide_identifies_an_unversioned_alternative_license(self):
+        guide = (AGREEMENT / "adoption.md").read_text(encoding="utf-8")
+        # Use the instructions included with the four forms in the offline package.
+        instructions = guide.split('<a id="scope-statements"></a>', 1)[1].split("| 用途 |", 1)[0]
+        self.assertRegex(instructions, r"MIT[^。]*(?:无|没有)[^。]*版本号[^。]*名称[^。]*全文")
+        self.assertRegex(instructions, r"允夏[^。]*协议 ID[^。]*版本[^。]*SHA-256")
+
     def test_review_snapshot_includes_material_reuse_rules(self):
         policy = Path("docs/project-rights.md")
         entry = ROOT / ".yunxia-tool/tooling/yunxia.py"

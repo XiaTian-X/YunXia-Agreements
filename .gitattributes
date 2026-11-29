@@ -1,3 +1,5 @@
 agreements/*/text.txt -text
 agreements/**/LICENSE.txt -text
 agreements/**/LICENSE.md -text
+agreements/*/release-notes.md -text
+agreements/*/latest/notes.md -text
