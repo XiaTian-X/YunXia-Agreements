@@ -1,0 +1,64 @@
+# 项目权利与许可范围
+
+状态：依据记录中的用户授权生成；权限依据未经独立核验。
+
+项目：YunXia-Agreements（允夏系列协议仓库）
+许可主体：夏Xià
+身份：以个人身份授权本仓库有权处分的原创维护材料，公开署名为夏Xià。
+
+协议：允夏宽松许可证 / YunXia Permissive License；版本：2026.11.29；状态：released。
+协议ID：yunxia-license；固定全文：LICENSE.md；SHA-256：a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a。
+交付范围：GitHub 仓库快照、克隆以及相应源码交付。正式协议包继续按其中的材料声明分发。
+接收者：取得本仓库源码或维护材料的接收者
+
+采用日期：2026-11-29
+
+上述主体依据其确认的权限，将下表“所选协议范围”中的内容按上述固定版本授权。各行的公开说明可进一步限定该文件中选入的部分。
+分别许可和排除项不因本声明改授；原有有效授权、署名和适用条件按其依据保留。
+
+| 文件 | 内容 SHA-256 | 范围 |
+|---|---|---|
+| .gitattributes | 0f3e4af24281c4b14409f9a1d68eda08efa97d226dedd0206467f63a32444238 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| .github/tests/test_adoption_delivery.py | 380d49f8a7d17804653daef68d79a177f2753ae36c00476e628f7748e42c40f5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
+| .github/tests/test_manual_adoption.py | 90cf503f86fa768cf0f690176f5984f6582dbc2d351c1861ca44a552f6b51291 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
+| .github/workflows/check.yml | 50decbf1d6e11c9298e853957f3d4926bfb147590faac2e7c61de1da50d29c5e | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
+| .gitignore | d3242888eb2b07ee238af74e1707317a0593237182203867cd1e155c12c1c513 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| AGENTS.md | 724688ffdce20cb256821d3897fa5430bebb869fa230d3e227a708dc9f8895d3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| README.md | 71f993ba13e28940edf715eb467fcaa189017d2c24da3093b01983c903185b95 | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
+| agreements/yunxia-license/LICENSE.md | a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a | 保留原许可 |
+| agreements/yunxia-license/README.md | 6fc8880892270a368aaee9d2c4071e8c0cc6abca4e1fb6c2c4011f9b0337a34e | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| agreements/yunxia-license/adoption.md | 56c48fe878a9f93b76be57676436a7b6134908c344a1228ae6013ddc5c8d5513 | 保留原许可 |
+| agreements/yunxia-license/agreement.json | 64be536e7cde1b637854ee9195a9ef8f80c412402fed417f2e4a2c2ba8e2643b | 排除于本次授权 |
+| agreements/yunxia-license/cases.json | ea301e844c05ffaf6ca7ec0491b82d5f17f2c0823c58cba7ad7c0a2fb5085c47 | 排除于本次授权 |
+| agreements/yunxia-license/design.md | 5f4018b141dffe5de06c656ad0d40f1ad1a036e166a73e37464ee3b4b707bd3a | 所选协议范围<br>公开说明：限仓库原创的设计分析和维护说明。所引政策标题、条文、第三方文字及转录的历史材料不在本次授权范围。 |
+| agreements/yunxia-license/latest/LICENSE.md | a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a | 保留原许可 |
+| agreements/yunxia-license/latest/adoption.md | 56c48fe878a9f93b76be57676436a7b6134908c344a1228ae6013ddc5c8d5513 | 保留原许可 |
+| agreements/yunxia-license/latest/manifest.json | 3f74662ba45531e8d3a99bb3b97e8bb123cb127f3f99aa5a30c9dd45ee0db36a | 排除于本次授权 |
+| agreements/yunxia-license/latest/notes.md | 89646d414ced168c3b7566569ddf1ee4bdd97225e16a1f628bed8e9bd2d77335 | 保留原许可 |
+| agreements/yunxia-license/latest/review.json | af26df6f9006df0d8902a38cad565e463bb1e6ff10eda0646f16b3bd228a1925 | 排除于本次授权 |
+| agreements/yunxia-license/release-notes.md | 89646d414ced168c3b7566569ddf1ee4bdd97225e16a1f628bed8e9bd2d77335 | 保留原许可 |
+| agreements/yunxia-license/review.md | 55634e1990e1a83d1d21002b01ca8740836699c962183096e60bf2a1ee9da420 | 所选协议范围<br>公开说明：限仓库原创的维护说明、分析及编排。转录的历史材料、许可或法令引文，以及已有材料的授权声明继续按其各自依据处理。 |
+| agreements/yunxia-license/templates/AI-USAGE.md | 33292f4115ee27393781104a96ffff81b8626e61c6abd0797dfb430302bdcb93 | 保留原许可 |
+| agreements/yunxia-license/templates/COMPATIBILITY-RECORD.md | c8989effa5527b907119e64027ef4fd1947a7b3c008dcdd27055e2db96a30d1b | 保留原许可 |
+| agreements/yunxia-license/templates/CONTRIBUTION-AUTHORIZATION.md | a51f60bfbe9e3958bdd177a082aef96c7b53c5c18e54c791d27ad1c33eb99e35 | 保留原许可 |
+| agreements/yunxia-license/templates/LICENSE-OPTIONS.md | 375f4fabdf488c2ca403f37a93e1a611b6cab326baf9084e1bc900f6d377aeea | 保留原许可 |
+| agreements/yunxia-license/templates/PROJECT-RIGHTS.md | 22328d8694c9e2871d724b1015a20c5e960214317221152534882d91de5721be | 保留原许可 |
+| agreements/yunxia-license/templates/content-example.md | 0850dca79992428c0008cd571ba3f6d2fc7d629218b0ef8755b41bde4afeb3ce | 保留原许可 |
+| docs/README.md | 930c2eb5ff72e1bdeb627e68182c2e6ec5f5c69d5c1b1bbcb6ee2ee71c23424c | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| docs/principles.md | 75f6b744ae3050f2fe207ca3f000cfc3734793c080258f4371a3546d3917a602 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| docs/project-rights.md | 736c8f189b8268a26735f8cbff785c6811f30e35b67cb2e06b5ecb15d31b1056 | 所选协议范围<br>公开说明：限仓库原创的维护说明、分析及编排。转录的历史材料、许可或法令引文，以及已有材料的授权声明继续按其各自依据处理。 |
+| docs/provenance.json | 4c45e533042480312a2e85a3632b65e0f3a1018ada2fefd014f88d23cdc45610 | 排除于本次授权 |
+| docs/versioning.md | 629d50c026c39ef788f4210c659834388ec3038dc326f9cc544ffb8512ec997d | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| provenance/repository-migration.json | e8c15c44dbf0e1108adfe35e03bfaa14338b2de177e344b3dda63bbe47344f8f | 排除于本次授权 |
+| registry/yunxia-license/0.9.2-draft.1.json | 3b509cf1a1372448a852fadb42bd3bc9e9a5971a4867f555cda25b84451a1a13 | 排除于本次授权 |
+| registry/yunxia-license/0.9.3-draft.1.json | b4a376c433d08aef0e0fba825aedb24fefb4e62f0c4358c24e8ddb1a110e903d | 排除于本次授权 |
+| registry/yunxia-license/0.9.3-draft.2.json | 76f63c199a1446a58a04e8f9a40c91a4265dacc81304626297cfc4496b8e6520 | 排除于本次授权 |
+| registry/yunxia-license/2026.11.29-draft.1.json | bed422a457da4774f17dfcd34dbcd1c102748563ff6e37a94e1c7f456fc8c787 | 排除于本次授权 |
+| registry/yunxia-license/2026.11.29-rc.1.json | 2f0a5b5c35007eec8ad0da7f5a254dee63e81544dcae3f30e09c71c802eb7ab6 | 排除于本次授权 |
+| registry/yunxia-license/2026.11.29.json | a509a01e840939478b4328853a85cc734802e82ef85b77194d5760b364923172 | 排除于本次授权 |
+| repository.json | 329ff0f09aa275423dab153c9141ad332c1121f919af4d530f860951c1132bc6 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| toolchain.lock.json | eceafa16271271ae0ef122c41f54e18464e680eb8420604273193426839d95c3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+
+范围按列出的内容快照确定。文件名和管理记录不是额外的下游许可条件。
+排除项只表示未由本声明授权，不证明其不在交付物中或无需履行其他条件。
+扫描覆盖限制与内部证据单独保存；文件整理不能补足缺失的权限。
