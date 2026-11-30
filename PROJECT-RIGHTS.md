@@ -21,7 +21,7 @@
 | .gitattributes | 0f3e4af24281c4b14409f9a1d68eda08efa97d226dedd0206467f63a32444238 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | .github/tests/test_adoption_delivery.py | 380d49f8a7d17804653daef68d79a177f2753ae36c00476e628f7748e42c40f5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .github/tests/test_manual_adoption.py | 90cf503f86fa768cf0f690176f5984f6582dbc2d351c1861ca44a552f6b51291 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
-| .github/workflows/check.yml | 50decbf1d6e11c9298e853957f3d4926bfb147590faac2e7c61de1da50d29c5e | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
+| .github/workflows/check.yml | aac0f9808b0bb76cb23daa68e2cdfaf02a8deda844f02768acce31beb7782dc5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .gitignore | d3242888eb2b07ee238af74e1707317a0593237182203867cd1e155c12c1c513 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | AGENTS.md | 724688ffdce20cb256821d3897fa5430bebb869fa230d3e227a708dc9f8895d3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | README.md | c42d15124c89f812352158067b83466deda9aef75e282b7f85f441ff8275087a | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
