@@ -21,7 +21,7 @@
 | 协议 | 正式版正文 | 来源候选 | 正式发布 |
 | --- | --- | --- | --- |
 | 允夏宽松许可证 | [`2026.11.29` 正文](https://github.com/XiaTian-X/YunXia-Agreements/blob/489a4ad01e36cb216b2ab6ef3d1ed7f3913ad028/agreements/yunxia-license/LICENSE.md) | [`2026.11.29-rc.1`](registry/yunxia-license/2026.11.29-rc.1.json) | [`2026.11.29` 发布页与下载](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.11.29) |
-| [允夏品牌标识展示许可证](agreements/yunxia-brand-mark-display-license/README.md) · [维护正文](agreements/yunxia-brand-mark-display-license/LICENSE.md)（目标版本按发布日期确定） | 暂无 | 暂无 | 暂无 |
+| [允夏品牌标识展示许可证](agreements/yunxia-brand-mark-display-license/README.md) · [维护正文](agreements/yunxia-brand-mark-display-license/LICENSE.md)（目标版本按发布日期确定） | 暂无 | [`2026.11.30-rc.1`](registry/yunxia-brand-mark-display-license/2026.11.30-rc.1.json) | 暂无 |
 
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 

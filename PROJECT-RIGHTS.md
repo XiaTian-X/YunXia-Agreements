@@ -27,7 +27,7 @@
 | .github/workflows/check.yml | aac0f9808b0bb76cb23daa68e2cdfaf02a8deda844f02768acce31beb7782dc5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .gitignore | d3242888eb2b07ee238af74e1707317a0593237182203867cd1e155c12c1c513 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | AGENTS.md | 724688ffdce20cb256821d3897fa5430bebb869fa230d3e227a708dc9f8895d3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
-| README.md | 760250ea5d2dca0282883032d4f0faf7d1cc354b2eb01119c01961c52bd4f934 | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
+| README.md | 52c628320e801a180353d81709d45f81b9b129ecdf133fe86ff8e2af42bfe815 | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
 | agreements/yunxia-brand-mark-display-license/LICENSE.md | 721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9 | 保留原许可 |
 | agreements/yunxia-brand-mark-display-license/README.md | dd1f6a4d1894ca9d7a24c67c2b36bdf4a84852fa8aff95b1154da0bc6075921d | 排除于本次授权 |
 | agreements/yunxia-brand-mark-display-license/adoption.md | b1b289dc737ff87b593705636dd0074b7f81641b665c3d45badfebc9ced19609 | 保留原许可 |
@@ -63,6 +63,7 @@
 | docs/provenance.json | 4c45e533042480312a2e85a3632b65e0f3a1018ada2fefd014f88d23cdc45610 | 排除于本次授权 |
 | docs/versioning.md | 629d50c026c39ef788f4210c659834388ec3038dc326f9cc544ffb8512ec997d | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | provenance/repository-migration.json | e8c15c44dbf0e1108adfe35e03bfaa14338b2de177e344b3dda63bbe47344f8f | 排除于本次授权 |
+| registry/yunxia-brand-mark-display-license/2026.11.30-rc.1.json | 09970d9bb7ff5b06d9c0e20ee12a3b43475ccb018d78c0e1efc303c6b3ad4f82 | 排除于本次授权 |
 | registry/yunxia-license/0.9.2-draft.1.json | 3b509cf1a1372448a852fadb42bd3bc9e9a5971a4867f555cda25b84451a1a13 | 排除于本次授权 |
 | registry/yunxia-license/0.9.3-draft.1.json | b4a376c433d08aef0e0fba825aedb24fefb4e62f0c4358c24e8ddb1a110e903d | 排除于本次授权 |
 | registry/yunxia-license/0.9.3-draft.2.json | 76f63c199a1446a58a04e8f9a40c91a4265dacc81304626297cfc4496b8e6520 | 排除于本次授权 |
