@@ -22,11 +22,22 @@
 |---|---|---|
 | .gitattributes | 0f3e4af24281c4b14409f9a1d68eda08efa97d226dedd0206467f63a32444238 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | .github/tests/test_adoption_delivery.py | 380d49f8a7d17804653daef68d79a177f2753ae36c00476e628f7748e42c40f5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
+| .github/tests/test_brand_mark_adoption.py | 25c5699acdfffbfe50c29317b388c8f56b5d06ee036174752c886addf6367bfe | 所选协议范围<br>公开说明：限本仓有权授权的原创回归测试代码。引用的标识文书字段和文字按原有文书依据处理。 |
 | .github/tests/test_manual_adoption.py | 767cdddae31e753e2d1ef4c17760b4add6d5e194596391c2237550672905469a | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .github/workflows/check.yml | aac0f9808b0bb76cb23daa68e2cdfaf02a8deda844f02768acce31beb7782dc5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .gitignore | d3242888eb2b07ee238af74e1707317a0593237182203867cd1e155c12c1c513 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | AGENTS.md | 724688ffdce20cb256821d3897fa5430bebb869fa230d3e227a708dc9f8895d3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
-| README.md | 266171dbcdc6cde95274cfa113ebc77b63de6caf0d40f2a4ad21a62365779d7c | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
+| README.md | 760250ea5d2dca0282883032d4f0faf7d1cc354b2eb01119c01961c52bd4f934 | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
+| agreements/yunxia-brand-mark-display-license/LICENSE.md | 721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9 | 保留原许可 |
+| agreements/yunxia-brand-mark-display-license/README.md | dd1f6a4d1894ca9d7a24c67c2b36bdf4a84852fa8aff95b1154da0bc6075921d | 排除于本次授权 |
+| agreements/yunxia-brand-mark-display-license/adoption.md | b1b289dc737ff87b593705636dd0074b7f81641b665c3d45badfebc9ced19609 | 保留原许可 |
+| agreements/yunxia-brand-mark-display-license/agreement.json | 890c90d0ef23b0310ff4682b69c73bf78a626512e39d63647130aaa111f57204 | 排除于本次授权 |
+| agreements/yunxia-brand-mark-display-license/cases.json | 6779f68d281c7182952b5466fa3d2561fdaba2112a6db960cc0a6075fad4f877 | 排除于本次授权 |
+| agreements/yunxia-brand-mark-display-license/design.md | 4862926a43abce71999fe314064ec0f011df83e70eb9b7537efa99ffeafc7c4b | 排除于本次授权 |
+| agreements/yunxia-brand-mark-display-license/release-notes.md | e5aae498d1f9315bb82c47c3d3f350a0847ded435ca73fd8ef994aa0fc3be5f2 | 保留原许可 |
+| agreements/yunxia-brand-mark-display-license/review.md | b2e56c4757030a4c3f2cf394e8bbbae5fd14414bac770fbf959b6a7a7d912b1a | 排除于本次授权 |
+| agreements/yunxia-brand-mark-display-license/templates/MARK-DECLARATION.md | d2190f972c148e95544949e348fe5678f991366189c2c4bc57bb2990fa65cae5 | 保留原许可 |
+| agreements/yunxia-brand-mark-display-license/templates/PROJECT-MARK-NOTICE.md | b1f2c278ae54f9dd6a37b23d3f7d1deab1ff46be58efc9b43bd3cff2b9f14b7e | 保留原许可 |
 | agreements/yunxia-license/LICENSE.md | a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a | 保留原许可 |
 | agreements/yunxia-license/README.md | 6fc8880892270a368aaee9d2c4071e8c0cc6abca4e1fb6c2c4011f9b0337a34e | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | agreements/yunxia-license/adoption.md | 56c48fe878a9f93b76be57676436a7b6134908c344a1228ae6013ddc5c8d5513 | 保留原许可 |
