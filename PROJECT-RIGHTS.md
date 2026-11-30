@@ -2,25 +2,27 @@
 
 状态：依据记录中的用户授权生成；权限依据未经独立核验。
 
-项目：YunXia-Agreements（允夏系列协议仓库）
-许可主体：夏Xià
-身份：以个人身份授权本仓库有权处分的原创维护材料，公开署名为夏Xià。
+- 项目：YunXia-Agreements（允夏系列协议仓库）
+- 许可人：夏Xià
+- 公开署名：夏Xià
+- 身份：以个人身份授权本仓库有权处分的原创维护材料。
 
-协议：允夏宽松许可证 / YunXia Permissive License；版本：2026.11.29；状态：released。
-协议ID：yunxia-license；固定全文：LICENSE.md；SHA-256：a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a。
-交付范围：GitHub 仓库快照、克隆以及相应源码交付。正式协议包继续按其中的材料声明分发。
-接收者：取得本仓库源码或维护材料的接收者
+- 许可证：允夏宽松许可证 / YunXia Permissive License（`2026.11.29`，released）
+- 协议 ID：`yunxia-license`
+- 固定全文：`LICENSE.md`（SHA-256 `a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a`）
+- 交付范围：GitHub 仓库快照、克隆以及相应源码交付。正式协议包继续按其中的材料声明分发。
+- 接收者：取得本仓库源码或维护材料的接收者
 
 采用日期：2026-11-29
 
-上述主体依据其确认的权限，将下表“所选协议范围”中的内容按上述固定版本授权。各行的公开说明可进一步限定该文件中选入的部分。
+上述许可人依据其确认的权限，将下表“所选协议范围”中的内容按上述固定版本授权。各行的公开说明可进一步限定该文件中选入的部分。
 分别许可和排除项不因本声明改授；原有有效授权、署名和适用条件按其依据保留。
 
 | 文件 | 内容 SHA-256 | 范围 |
 |---|---|---|
 | .gitattributes | 0f3e4af24281c4b14409f9a1d68eda08efa97d226dedd0206467f63a32444238 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | .github/tests/test_adoption_delivery.py | 380d49f8a7d17804653daef68d79a177f2753ae36c00476e628f7748e42c40f5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
-| .github/tests/test_manual_adoption.py | 90cf503f86fa768cf0f690176f5984f6582dbc2d351c1861ca44a552f6b51291 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
+| .github/tests/test_manual_adoption.py | 767cdddae31e753e2d1ef4c17760b4add6d5e194596391c2237550672905469a | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .github/workflows/check.yml | aac0f9808b0bb76cb23daa68e2cdfaf02a8deda844f02768acce31beb7782dc5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .gitignore | d3242888eb2b07ee238af74e1707317a0593237182203867cd1e155c12c1c513 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | AGENTS.md | 724688ffdce20cb256821d3897fa5430bebb869fa230d3e227a708dc9f8895d3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
@@ -40,10 +42,10 @@
 | agreements/yunxia-license/review.md | 55634e1990e1a83d1d21002b01ca8740836699c962183096e60bf2a1ee9da420 | 所选协议范围<br>公开说明：限仓库原创的维护说明、分析及编排。转录的历史材料、许可或法令引文，以及已有材料的授权声明继续按其各自依据处理。 |
 | agreements/yunxia-license/templates/AI-USAGE.md | 33292f4115ee27393781104a96ffff81b8626e61c6abd0797dfb430302bdcb93 | 保留原许可 |
 | agreements/yunxia-license/templates/COMPATIBILITY-RECORD.md | c8989effa5527b907119e64027ef4fd1947a7b3c008dcdd27055e2db96a30d1b | 保留原许可 |
-| agreements/yunxia-license/templates/CONTRIBUTION-AUTHORIZATION.md | a51f60bfbe9e3958bdd177a082aef96c7b53c5c18e54c791d27ad1c33eb99e35 | 保留原许可 |
-| agreements/yunxia-license/templates/LICENSE-OPTIONS.md | 375f4fabdf488c2ca403f37a93e1a611b6cab326baf9084e1bc900f6d377aeea | 保留原许可 |
-| agreements/yunxia-license/templates/PROJECT-RIGHTS.md | 22328d8694c9e2871d724b1015a20c5e960214317221152534882d91de5721be | 保留原许可 |
-| agreements/yunxia-license/templates/content-example.md | 0850dca79992428c0008cd571ba3f6d2fc7d629218b0ef8755b41bde4afeb3ce | 保留原许可 |
+| agreements/yunxia-license/templates/CONTRIBUTION-AUTHORIZATION.md | 57d24d95b3b76294dd4a37a012603ef99f8f7542941545eedc5fab67852a1849 | 保留原许可 |
+| agreements/yunxia-license/templates/LICENSE-OPTIONS.md | 63bfa3ab38a3e6d6766f58714d60329c713f1ee497520ec6a4610e5585740484 | 保留原许可 |
+| agreements/yunxia-license/templates/PROJECT-RIGHTS.md | 012db911ed39ebf61f8a866fad6377293939038845fd12bc75b3def43c13a997 | 保留原许可 |
+| agreements/yunxia-license/templates/content-example.md | d649edbcb33bb47107a187fae8560bc685cc32644a9e1b14ab2a1e527f8af7fe | 保留原许可 |
 | docs/README.md | 930c2eb5ff72e1bdeb627e68182c2e6ec5f5c69d5c1b1bbcb6ee2ee71c23424c | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | docs/principles.md | 75f6b744ae3050f2fe207ca3f000cfc3734793c080258f4371a3546d3917a602 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | docs/project-rights.md | 736c8f189b8268a26735f8cbff785c6811f30e35b67cb2e06b5ecb15d31b1056 | 所选协议范围<br>公开说明：限仓库原创的维护说明、分析及编排。转录的历史材料、许可或法令引文，以及已有材料的授权声明继续按其各自依据处理。 |

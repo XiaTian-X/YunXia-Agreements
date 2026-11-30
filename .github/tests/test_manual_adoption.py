@@ -166,13 +166,16 @@ class ManualAdoption(unittest.TestCase):
                 text = (AGREEMENT / "templates" / filename).read_text(encoding="utf-8")
                 declaration = next(line for line in text.splitlines() if line.startswith(("拟采用声明：", "> ")))
                 inputs = {
-                    "有权主体|授权人": "示例作者",
+                    "^许可人名称": "示例教材社",
+                    "公开署名": "示例编辑部",
                     "日期": "2026-11-29",
                     "选入|选为": "示例教材第 1 版第 2 章正文",
                     "待核": "作者保留的插画、待核的封面、另行许可的附图及仅转交的图注",
                     "相应许可|各自的许可|原许可人": "附图的原许可，以及乙按同版允夏提供图注的声明（附录二）",
                     "全文": "随书附录一",
                 }
+                if filename in ("CONTRIBUTION-AUTHORIZATION.md", "content-example.md"):
+                    inputs["权限摘要"] = "附录三的授权记录"
                 if filename == "CONTRIBUTION-AUTHORIZATION.md":
                     inputs["目标项目"] = "示例教材项目的贡献记录 12"
                 if filename == "PROJECT-RIGHTS.md":
@@ -185,6 +188,35 @@ class ManualAdoption(unittest.TestCase):
                 self.assertNotIn("［", declaration)
                 self.assertRegex(declaration, r"仅[^。]*示例教材第 1 版第 2 章正文[^。]*《允夏许可证》")
                 self.assertRegex(declaration, r"排除[^。]*作者保留的插画[^。]*仅转交的图注")
+
+    def test_working_grants_separate_optional_attribution_from_the_licensor(self):
+        fixed = json.loads((ROOT / "registry/yunxia-license/2026.11.29.json").read_bytes())
+        commit = fixed["source"]["commit"]
+        for path in sorted((AGREEMENT / "templates").glob("*.md")):
+            with self.subTest(template=path.name):
+                original = subprocess.check_output(
+                    ["git", "show", f"{commit}:{path.relative_to(ROOT).as_posix()}"], cwd=ROOT,
+                ).decode()
+                form, notice = path.read_text(encoding="utf-8").split("## 本模板的复用许可")
+                self.assertEqual(notice, original.split("## 本模板的复用许可")[1])
+                self.assertIn("公开署名为夏Xià", notice)
+                if path.name in ("AI-USAGE.md", "COMPATIBILITY-RECORD.md"):
+                    self.assertNotRegex(form, r"(?m)^- (?:许可人|公开署名)：")
+                    continue
+                self.assertIn(f"/blob/{commit}/{path.relative_to(ROOT).as_posix()}", form)
+                self.assertRegex(form, r"(?m)^- 许可人：［[^］]+］")
+                self.assertRegex(form, r"(?m)^- 公开署名：［[^］]*未指定时省略")
+                declaration = next(line for line in form.splitlines()
+                                   if line.startswith(("拟采用声明：", "> ")))
+                with_name = re.sub(r"［许可人名称[^］]*］", "示例教材社", declaration).replace(
+                    "［指定的公开署名］", "示例编辑部",
+                )
+                self.assertIn("示例教材社于", with_name)
+                self.assertIn("公开署名为示例编辑部。", with_name)
+                self.assertNotIn("夏Xià", with_name)
+                without_name = declaration.replace("公开署名为［指定的公开署名］。", "")
+                self.assertNotIn("公开署名", without_name)
+                self.assertIn("［许可人名称", without_name)
 
     def test_adjacent_fillable_fields_have_markdown_separators(self):
         raw_field = re.compile(r"^[^\s|#>*-][^：\n]{0,50}：\s*［")
@@ -204,6 +236,13 @@ class ManualAdoption(unittest.TestCase):
                 choices = row.split("|")[2].strip(" ［］").split("／")
                 self.assertIn("按允夏授权", choices)
                 self.assertTrue(any("仅转交" in choice for choice in choices), choices)
+                forwarding = next(line.split("如果本次只转交上游材料", 1)[1] for line in lines
+                                  if "如果本次只转交上游材料" in line)
+                omissions, upstream = forwarding.split("。", 1)
+                for field in ("许可人", "公开署名", "拟授权句"):
+                    self.assertIn(field, omissions)
+                self.assertIn("省略", omissions)
+                self.assertRegex(upstream, r"上游许可人[^。]*署名[^。]*声明")
                 declaration = next(line for line in lines if line.startswith(("拟采用声明：", "> ")))
                 self.assertIn("仅转交", declaration)
                 self.assertRegex(declaration, r"上游|原许可")
