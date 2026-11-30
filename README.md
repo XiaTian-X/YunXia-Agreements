@@ -8,6 +8,7 @@
 
 <p align="center">
   <a href="#当前协议">当前协议</a> ·
+  <a href="#仓库许可">仓库许可与声明</a> ·
   <a href="#固定历史草案">固定历史草案</a> ·
   <a href="#开始维护">开始维护</a> ·
   <a href="#目录与历史">目录与历史</a>
@@ -24,6 +25,12 @@
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 
 首个正式版于北京时间 2026 年 11 月 29 日公开。可在[发布登记及回执](registry/yunxia-license/2026.11.29.json)核对附件 SHA-256，在[最新正式版目录](agreements/yunxia-license/latest/)查阅包内的[版本说明](agreements/yunxia-license/latest/notes.md)和[采用指南](agreements/yunxia-license/latest/adoption.md)。版本编号见[日期版本规范](docs/versioning.md)，设计与审阅依据见[设计说明](agreements/yunxia-license/design.md)和[审阅记录](agreements/yunxia-license/review.md)。
+
+## 仓库许可
+
+夏Xià于 2026 年 11 月 29 日以个人身份，将本仓库维护文档、脚本、测试和配置中其有权授权的原创部分按《允夏宽松许可证》`2026.11.29` 提供，公开署名为夏Xià。交付这些材料时，可原样随附并转交根目录的许可全文、范围声明和保留声明。[许可证全文](LICENSE.md) · [逐文件授权范围](PROJECT-RIGHTS.md) · [第三方与保留声明](THIRD-PARTY.md)
+
+已发布的许可证正文及六份模板沿用各自的允夏许可声明。采用指南说明文字适用 CC BY 4.0，指南表中四段示例适用 CC0 1.0。版本说明沿用其分发条件。历史版本、第三方引文和外部品牌标识各依原有依据处理，登记和 `latest/` 中的副本保留对应材料的条件。[已发布材料的许可与例外](docs/project-rights.md#material-reuse)
 
 ## 固定历史草案
 
@@ -82,9 +89,3 @@ Agent 可以从初步目标参与立项、起草、修改、实质审阅和已�
 本仓库可以放在工具仓库的 `repositories/YunXia-Agreements/`，由父仓整体忽略。这里有独立 `.git` 和远端，不是 submodule，也不是可清理的缓存。
 
 工具仓库的 `sources.lock.json` 选择用于构建 Skill 的协议目录快照；它不等于本仓库 main 的实时状态。协议维护、Skill 适配和具体项目采用分别进行，发布或更新协议不会自动改变已经采用它的项目。
-
-## 仓库许可
-
-夏Xià于 2026 年 11 月 29 日以个人身份，将本仓库维护文档、脚本、测试和配置中其有权授权的原创部分按《允夏宽松许可证》`2026.11.29` 提供，公开署名为夏Xià。交付这些材料时，可原样随附并转交根目录的许可全文、范围声明和保留声明。[许可证全文](LICENSE.md) · [逐文件授权范围](PROJECT-RIGHTS.md)
-
-已发布的许可证正文及六份模板沿用各自的允夏许可声明。采用指南说明文字适用 CC BY 4.0，指南表中四段示例适用 CC0 1.0。版本说明沿用其分发条件。历史版本、第三方引文和外部品牌标识各依原有依据处理，登记和 `latest/` 中的副本保留对应材料的条件。[已发布材料的许可与例外](docs/project-rights.md#material-reuse) · [保留声明](THIRD-PARTY.md)
