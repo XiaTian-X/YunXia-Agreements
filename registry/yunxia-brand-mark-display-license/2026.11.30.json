@@ -1,0 +1,102 @@
+{
+  "agreement_id": "yunxia-brand-mark-display-license",
+  "display_name": "允夏品牌标识展示许可证 / YunXia Brand Mark Display License",
+  "files": {
+    "LICENSE.md": "721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9",
+    "adoption.md": "b1b289dc737ff87b593705636dd0074b7f81641b665c3d45badfebc9ced19609",
+    "notes.md": "e5aae498d1f9315bb82c47c3d3f350a0847ded435ca73fd8ef994aa0fc3be5f2",
+    "review.json": "3c58bd93c01f2e8fb4bd8c92701ac3becbd56925c555fb391e7c35aa82b7bc27"
+  },
+  "format_version": 2,
+  "kind": "license",
+  "notes": "# 允夏品牌标识展示许可证 · 首版说明\n\n本说明对应 `yunxia-brand-mark-display-license` 的首次定稿。七节条款允许按条件使用图样如实介绍个人、公开账号、组织、品牌或项目，并规定账号头像、项目身份与软件发行的使用边界。由具体权利人就图样、素材版本和身份用途作出采用声明。正式版本号、来源提交、候选身份和各文件摘要以本包的 `manifest.json` 与发布登记为准。\n\n## 正式材料怎样使用\n\n许可人为夏Xià（个人），公开署名为夏Xià。以下安排限于其有权处分的文书表达。自本次定稿首次原样冻结的指定候选所形成的正式 Release 及匹配的完整正式包附件，在 [协议仓官方发布渠道](https://github.com/XiaTian-X/YunXia-Agreements/releases)首次同时公开可取得之时起生效，以北京时间记录。单独公开源码、候选、标签或自动生成的源码归档，不触发本次正式文书授权。此后渠道调整、原址失效或附件暂时下架，不影响已经生效的权限。\n\n| 材料 | 适用安排 |\n| --- | --- |\n| 许可证正文 | 依正文末尾的独立文书告知，公众可免费引用、复制、展示并随商业或非商业项目转发。完整复制须保留原名、版本身份及告知。非官方译文标明原版和出处，实质改写作为独立许可证时另立名称与 ID，并说明来源与改动。[文书复用告知](LICENSE.md#许可证文书的复用) |\n| 指南说明文字 | 可按 CC BY 4.0 转载、翻译和改编，分享时按许可标注夏Xià、提供许可入口、保留适用通知并标明改动。[CC BY 4.0 法律文本](https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans) |\n| 两份完整模板及指南填写语句 | 两份模板的原创措辞，以及指南明确标出的简式标识声明、简式项目说明、个人头像声明和共用款可选句，采用 CC0 1.0 的权利放弃及后备许可。可剪裁、改填并公开使用，无须为原模板措辞另署名。填写者新增内容、提供的图样、真实的许可人和指定署名各自确定。[CC0 1.0 法律文本](https://creativecommons.org/publicdomain/zero/1.0/legalcode.zh-hans) |\n\n正式包包括 `LICENSE.md`、`adoption.md`、`notes.md`、`review.json` 和 `manifest.json`。两份完整模板从协议仓相应固定标签或正式包清单的 `source.commit` 所指提交取得，位于 `agreements/yunxia-brand-mark-display-license/templates/` 下的 `MARK-DECLARATION.md` 和 `PROJECT-MARK-NOTICE.md`，可核对 `source.snapshot.files` 中的摘要。[采用指南](adoption.md)中的填写语句可随包离线使用。\n\n## 分发、归档与核验\n\n夏Xià允许维护者在本地审阅、复制、制备并核验上述定稿。取得针对该候选和公开范围的决定后，维护者可在 GitHub 仓库 `XiaTian-X/YunXia-Agreements` 公开所列源文件、登记内嵌的本说明和审阅记录，以及已核准的提交、标签和源码归档。取得发布决定后，可将本说明用于 Release 草稿及公开页面，将原样的 `notes.md` 随正式 ZIP 发布，在核验并登记回执后把正式文件原样同步至本协议的 `latest/` 目录供单独读取和下载。GitHub 为首发且当前唯一的官方渠道；有权者可在现有权限范围内另行声明新增官方平台和启用范围。\n\n自上述正式文书授权生效时起，任何人均可免费或收费原样复制、提供或镜像完整正式包，包括其中的版本说明、审阅记录和校验清单，保留其署名、原有通知及第三方标注。可引用发布事实和摘要用于独立核验。提供副本时可注明实际提供者，不能将第三方镜像或改动过的包冒称官方发行物。正式包内外各件的单独复用仍按各自授权。明确引用的第三方资料、法律及其他许可文本、品牌与肖像不因本说明另获授权。\n",
+  "publication": {
+    "assets": {
+      "yunxia-brand-mark-display-license-2026.11.30.zip": "2d2e8478cb6aec9d11810398ec9002d02acb21c12be4034752a97efd8ffb26d9"
+    },
+    "builder": {
+      "format_version": 1,
+      "implementation_sha256": "590310a8b97745634247cda69e52d2986ef8b90e46f80965c6d6860efa9a4807",
+      "tool_version": "0.9.1"
+    },
+    "channel": "XiaTian-X/YunXia-Agreements",
+    "decision": {
+      "basis": "维护者确认在复审通过后，将本候选按已核明的首次推送范围推至 XiaTian-X/YunXia-Agreements，并在该仓 GitHub Releases 首次公开由候选原样形成的正式版和完整 ZIP。正式版本按首次公开交付的北京时间日期确定，随即核验附件、登记回执及最新正式副本。",
+      "candidate_sha256": "f2448d318f5019eb3fff5ca6472f2a879676416cbcc30434531ca5f8e10abfbd",
+      "confirmed_by": "夏Xià",
+      "date": "2026-11-30"
+    },
+    "manifest_sha256": "63122ae1c3175883b691b80d7670f2ed1ce04920298174cd9e24dd727399644a",
+    "method": "github-release",
+    "state": "prepared"
+  },
+  "review": {
+    "basis": "夏Xià以个人身份确认本次文书的制作来源、处分权限及已知引用例外，同意方案并确认完整正文摘要和配套定稿，明确授权本地提交及候选冻结。七节原文和分项文书告知经独立复核，附属说明经原始字节核对。待按候选包摘要和范围另行决定首次推送、正式发布。",
+    "date": "2026-11-30",
+    "decision": "approved",
+    "open_issues": [],
+    "reviewer": "夏Xià（维护者确认定稿），Codex 按委托复核并记录",
+    "source_sha256": "706dca50d96cb5ea12093b743783f57ebcdecffa229b84b9fcaa9767196b6193",
+    "source_snapshot": {
+      "agreement": {
+        "agreement_id": "yunxia-brand-mark-display-license",
+        "kind": "license",
+        "name": "允夏品牌标识展示许可证 / YunXia Brand Mark Display License",
+        "purpose": "允许如实展示指代个人、公开账号、组织、品牌或项目的图样，界定账号头像、必要技术处理、随载体交付和项目发行中的标识使用范围。",
+        "target_version": "auto"
+      },
+      "dependencies": {
+        "agreements/yunxia-brand-mark-display-license/release-notes.md": "e5aae498d1f9315bb82c47c3d3f350a0847ded435ca73fd8ef994aa0fc3be5f2"
+      },
+      "files": {
+        "LICENSE.md": "721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9",
+        "README.md": "dd1f6a4d1894ca9d7a24c67c2b36bdf4a84852fa8aff95b1154da0bc6075921d",
+        "adoption.md": "b1b289dc737ff87b593705636dd0074b7f81641b665c3d45badfebc9ced19609",
+        "cases.json": "6779f68d281c7182952b5466fa3d2561fdaba2112a6db960cc0a6075fad4f877",
+        "design.md": "4862926a43abce71999fe314064ec0f011df83e70eb9b7537efa99ffeafc7c4b",
+        "review.md": "b2e56c4757030a4c3f2cf394e8bbbae5fd14414bac770fbf959b6a7a7d912b1a",
+        "templates/MARK-DECLARATION.md": "d2190f972c148e95544949e348fe5678f991366189c2c4bc57bb2990fa65cae5",
+        "templates/PROJECT-MARK-NOTICE.md": "b1f2c278ae54f9dd6a37b23d3f7d1deab1ff46be58efc9b43bd3cff2b9f14b7e"
+      },
+      "format_version": 1
+    }
+  },
+  "sha256": "721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9",
+  "source": {
+    "commit": "aa63ddaf02088b5e1c595a0cd0f3d8d0aca95f29",
+    "files": {
+      "LICENSE.md": "agreements/yunxia-brand-mark-display-license/LICENSE.md",
+      "adoption.md": "agreements/yunxia-brand-mark-display-license/adoption.md"
+    },
+    "fixed_at": "2026-11-30T13:44:51.490229+00:00",
+    "metadata_sha256": "890c90d0ef23b0310ff4682b69c73bf78a626512e39d63647130aaa111f57204",
+    "snapshot": {
+      "agreement": {
+        "agreement_id": "yunxia-brand-mark-display-license",
+        "kind": "license",
+        "name": "允夏品牌标识展示许可证 / YunXia Brand Mark Display License",
+        "purpose": "允许如实展示指代个人、公开账号、组织、品牌或项目的图样，界定账号头像、必要技术处理、随载体交付和项目发行中的标识使用范围。",
+        "target_version": "auto"
+      },
+      "dependencies": {
+        "agreements/yunxia-brand-mark-display-license/release-notes.md": "e5aae498d1f9315bb82c47c3d3f350a0847ded435ca73fd8ef994aa0fc3be5f2"
+      },
+      "files": {
+        "LICENSE.md": "721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9",
+        "README.md": "dd1f6a4d1894ca9d7a24c67c2b36bdf4a84852fa8aff95b1154da0bc6075921d",
+        "adoption.md": "b1b289dc737ff87b593705636dd0074b7f81641b665c3d45badfebc9ced19609",
+        "cases.json": "6779f68d281c7182952b5466fa3d2561fdaba2112a6db960cc0a6075fad4f877",
+        "design.md": "4862926a43abce71999fe314064ec0f011df83e70eb9b7537efa99ffeafc7c4b",
+        "review.md": "b2e56c4757030a4c3f2cf394e8bbbae5fd14414bac770fbf959b6a7a7d912b1a",
+        "templates/MARK-DECLARATION.md": "d2190f972c148e95544949e348fe5678f991366189c2c4bc57bb2990fa65cae5",
+        "templates/PROJECT-MARK-NOTICE.md": "b1f2c278ae54f9dd6a37b23d3f7d1deab1ff46be58efc9b43bd3cff2b9f14b7e"
+      },
+      "format_version": 1
+    },
+    "source_sha256": "706dca50d96cb5ea12093b743783f57ebcdecffa229b84b9fcaa9767196b6193",
+    "tag": "yunxia-brand-mark-display-license/v2026.11.30",
+    "target_version": "auto"
+  },
+  "status": "prepared",
+  "version": "2026.11.30"
+}

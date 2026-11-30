@@ -64,6 +64,7 @@
 | docs/versioning.md | 629d50c026c39ef788f4210c659834388ec3038dc326f9cc544ffb8512ec997d | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | provenance/repository-migration.json | e8c15c44dbf0e1108adfe35e03bfaa14338b2de177e344b3dda63bbe47344f8f | 排除于本次授权 |
 | registry/yunxia-brand-mark-display-license/2026.11.30-rc.1.json | 09970d9bb7ff5b06d9c0e20ee12a3b43475ccb018d78c0e1efc303c6b3ad4f82 | 排除于本次授权 |
+| registry/yunxia-brand-mark-display-license/2026.11.30.json | bdebdae8ab4e0329dc2c080382cfbe69bb2e9d31c4341aed61141fc8fee25c38 | 排除于本次授权 |
 | registry/yunxia-license/0.9.2-draft.1.json | 3b509cf1a1372448a852fadb42bd3bc9e9a5971a4867f555cda25b84451a1a13 | 排除于本次授权 |
 | registry/yunxia-license/0.9.3-draft.1.json | b4a376c433d08aef0e0fba825aedb24fefb4e62f0c4358c24e8ddb1a110e903d | 排除于本次授权 |
 | registry/yunxia-license/0.9.3-draft.2.json | 76f63c199a1446a58a04e8f9a40c91a4265dacc81304626297cfc4496b8e6520 | 排除于本次授权 |
