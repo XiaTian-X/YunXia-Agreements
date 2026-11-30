@@ -28,7 +28,17 @@
     },
     "manifest_sha256": "63122ae1c3175883b691b80d7670f2ed1ce04920298174cd9e24dd727399644a",
     "method": "github-release",
-    "state": "prepared"
+    "receipt": {
+      "assets": {
+        "yunxia-brand-mark-display-license-2026.11.30.zip": "2d2e8478cb6aec9d11810398ec9002d02acb21c12be4034752a97efd8ffb26d9"
+      },
+      "delivered_at": "2026-11-30T13:55:49.000000+00:00",
+      "release_id": 463444504,
+      "tag_commit": "aa63ddaf02088b5e1c595a0cd0f3d8d0aca95f29",
+      "url": "https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-brand-mark-display-license/v2026.11.30",
+      "verified_at": "2026-11-30T13:55:57.180365+00:00"
+    },
+    "state": "published"
   },
   "review": {
     "basis": "夏Xià以个人身份确认本次文书的制作来源、处分权限及已知引用例外，同意方案并确认完整正文摘要和配套定稿，明确授权本地提交及候选冻结。七节原文和分项文书告知经独立复核，附属说明经原始字节核对。待按候选包摘要和范围另行决定首次推送、正式发布。",
@@ -97,6 +107,6 @@
     "tag": "yunxia-brand-mark-display-license/v2026.11.30",
     "target_version": "auto"
   },
-  "status": "prepared",
+  "status": "released",
   "version": "2026.11.30"
 }

@@ -8,6 +8,15 @@
 - 对象：agreements/yunxia-brand-mark-display-license/adoption.md
   声明文件：agreements/yunxia-brand-mark-display-license/adoption.md
   公开说明：署名夏Xià。正式首发时原创说明按 CC BY 4.0，明确标出的三个声明及共用头像可选句的原创措辞按 CC0 1.0。例外与生效时点见本文件。
+- 对象：agreements/yunxia-brand-mark-display-license/latest/LICENSE.md
+  声明文件：agreements/yunxia-brand-mark-display-license/latest/LICENSE.md
+  公开说明：文书复用依文尾独立告知。署名夏Xià，自指定首次正式 Release 和相符完整附件首次同时公开可取时起生效。
+- 对象：agreements/yunxia-brand-mark-display-license/latest/adoption.md
+  声明文件：agreements/yunxia-brand-mark-display-license/latest/adoption.md
+  公开说明：署名夏Xià。正式首发时原创说明按 CC BY 4.0，明确标出的三个声明及共用头像可选句的原创措辞按 CC0 1.0。例外与生效时点见本文件。
+- 对象：agreements/yunxia-brand-mark-display-license/latest/notes.md
+  声明文件：agreements/yunxia-brand-mark-display-license/latest/notes.md
+  公开说明：署名夏Xià。维护者可按阶段决定制备、展示及归档；首次正式首发后任何人可依文书告知原样提供完整正式包。
 - 对象：agreements/yunxia-brand-mark-display-license/release-notes.md
   声明文件：agreements/yunxia-brand-mark-display-license/release-notes.md
   公开说明：署名夏Xià。维护者可按阶段决定制备、展示及归档；首次正式首发后任何人可依文书告知原样提供完整正式包。

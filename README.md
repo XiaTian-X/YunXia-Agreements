@@ -21,14 +21,15 @@
 | 协议 | 正式版正文 | 来源候选 | 正式发布 |
 | --- | --- | --- | --- |
 | 允夏宽松许可证 | [`2026.11.29` 正文](https://github.com/XiaTian-X/YunXia-Agreements/blob/489a4ad01e36cb216b2ab6ef3d1ed7f3913ad028/agreements/yunxia-license/LICENSE.md) | [`2026.11.29-rc.1`](registry/yunxia-license/2026.11.29-rc.1.json) | [`2026.11.29` 发布页与下载](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.11.29) |
-| [允夏品牌标识展示许可证](agreements/yunxia-brand-mark-display-license/README.md) · [维护正文](agreements/yunxia-brand-mark-display-license/LICENSE.md)（目标版本按发布日期确定） | 暂无 | [`2026.11.30-rc.1`](registry/yunxia-brand-mark-display-license/2026.11.30-rc.1.json) | 暂无 |
+| [允夏品牌标识展示许可证](agreements/yunxia-brand-mark-display-license/README.md) | [`2026.11.30` 正文](https://github.com/XiaTian-X/YunXia-Agreements/blob/aa63ddaf02088b5e1c595a0cd0f3d8d0aca95f29/agreements/yunxia-brand-mark-display-license/LICENSE.md) | [`2026.11.30-rc.1`](registry/yunxia-brand-mark-display-license/2026.11.30-rc.1.json) | [`2026.11.30` 发布页与下载](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-brand-mark-display-license/v2026.11.30) |
 
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 
-《允夏宽松许可证》的首个正式版于北京时间 2026 年 11 月 29 日公开。正式附件的 SHA-256 可按发布登记及回执核对。[发布登记及回执](registry/yunxia-license/2026.11.29.json)
+两份许可证的首个正式版分别于北京时间 2026 年 11 月 29 日和 30 日公开。各自的发布回执均记录正式 ZIP 的 SHA-256。
 
-- **阅读最新正式版**　[包内文件](agreements/yunxia-license/latest/) · [版本说明](agreements/yunxia-license/latest/notes.md) · [采用指南](agreements/yunxia-license/latest/adoption.md)
-- **查阅维护依据**　[日期版本规范](docs/versioning.md) · [设计说明](agreements/yunxia-license/design.md) · [审阅记录](agreements/yunxia-license/review.md)
+- **允夏宽松许可证**　[最新正式版](agreements/yunxia-license/latest/) · [采用指南](agreements/yunxia-license/latest/adoption.md) · [版本说明](agreements/yunxia-license/latest/notes.md) · [发布回执](registry/yunxia-license/2026.11.29.json)
+- **允夏品牌标识展示许可证**　[最新正式版](agreements/yunxia-brand-mark-display-license/latest/) · [采用指南](agreements/yunxia-brand-mark-display-license/latest/adoption.md) · [版本说明](agreements/yunxia-brand-mark-display-license/latest/notes.md) · [两份声明模板](https://github.com/XiaTian-X/YunXia-Agreements/tree/aa63ddaf02088b5e1c595a0cd0f3d8d0aca95f29/agreements/yunxia-brand-mark-display-license/templates) · [发布回执](registry/yunxia-brand-mark-display-license/2026.11.30.json)
+- **维护依据**　[日期版本规范](docs/versioning.md) · [宽松许可证设计说明](agreements/yunxia-license/design.md) · [宽松许可证审阅记录](agreements/yunxia-license/review.md) · [标识许可证设计说明](agreements/yunxia-brand-mark-display-license/design.md) · [标识许可证审阅记录](agreements/yunxia-brand-mark-display-license/review.md)
 
 ## 仓库许可
 
@@ -42,7 +43,8 @@
 
 - **正文与模板**　《允夏宽松许可证》已发布的正文及六份模板沿用各自的允夏许可声明。[查看 `2026.11.29` 对应的六份模板原件](https://github.com/XiaTian-X/YunXia-Agreements/tree/489a4ad01e36cb216b2ab6ef3d1ed7f3913ad028/agreements/yunxia-license/templates)
 - **采用指南与示例**　《允夏宽松许可证》的指南说明文字适用 CC BY 4.0。“可复制的声明”列有四段示例，分别用于项目、知识内容、贡献和独立备选许可。其中夏Xià有权处分的原创示例措辞适用 CC0 1.0。[材料授权与例外](docs/project-rights.md#material-reuse)
-- **版本说明及其他材料**　版本说明沿用其分发条件。历史版本、第三方引文和外部品牌标识各依原有依据处理。登记和 `latest/` 中的副本保留对应材料的条件。品牌标识展示许可证文书及配套材料另有分项授权。正文、指南和模板以该协议首次正式 Release 与匹配完整附件首次同时公开可取为公众复用的生效条件。[标识许可证首版说明](agreements/yunxia-brand-mark-display-license/release-notes.md)
+- **标识许可证的正文、指南和模板**　正文依文末的文书复用告知，指南说明文字适用 CC BY 4.0，两份模板的原创措辞及指南明确标出的填写语句适用 CC0 1.0。上述授权已于北京时间 2026 年 11 月 30 日 21:55:49 生效，当时正式发布页和匹配的完整附件首次同时公开可取。[首版材料授权与例外](agreements/yunxia-brand-mark-display-license/latest/notes.md) · [发布回执](registry/yunxia-brand-mark-display-license/2026.11.30.json)
+- **版本说明及其他材料**　各版本说明沿用其分发条件。历史版本、第三方引文和外部品牌标识各依原有依据处理。登记和 `latest/` 中的副本保留对应材料的条件。
 
 ## 固定历史草案
 
