@@ -14,27 +14,38 @@
   <a href="#目录与历史">目录与历史</a>
 </p>
 
-本仓库集中维护允夏系列协议的正文和维护事实。协议管理工具与项目采用 Skill 由独立的 [YunXia](https://github.com/XiaTian-X/YunXia) 仓库开发，两仓分别提交和推送。
+本仓库集中维护允夏系列协议的正文、审阅记录和发布历史。要在自己的项目中采用许可证，可从工具仓安装 `yunxia` Skill，再按项目采用工作流操作。[安装说明](https://github.com/XiaTian-X/YunXia/blob/main/docs/development.md#安装与恢复) · [项目采用工作流](https://github.com/XiaTian-X/YunXia/blob/main/skills/yunxia/references/workflow.md)
 
 ## 当前协议
 
 | 协议 | 正式版正文 | 来源候选 | 正式发布 |
 | --- | --- | --- | --- |
-| [允夏宽松许可证](agreements/yunxia-license/README.md) | [`2026.11.29` 正文](https://github.com/XiaTian-X/YunXia-Agreements/blob/yunxia-license/v2026.11.29/agreements/yunxia-license/LICENSE.md) | [`2026.11.29-rc.1`](registry/yunxia-license/2026.11.29-rc.1.json) | [`2026.11.29` 发布页与下载](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.11.29) |
+| 允夏宽松许可证 | [`2026.11.29` 正文](https://github.com/XiaTian-X/YunXia-Agreements/blob/yunxia-license/v2026.11.29/agreements/yunxia-license/LICENSE.md) | [`2026.11.29-rc.1`](registry/yunxia-license/2026.11.29-rc.1.json) | [`2026.11.29` 发布页与下载](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.11.29) |
 
 协议的显示名称与稳定 ID 分开。每个协议独立审阅、编号、推荐和发布，标签使用 `<协议ID>/v<版本>`。协议收录及技术检查不会自动形成任何项目的许可采用。
 
-首个正式版于北京时间 2026 年 11 月 29 日公开。可在[发布登记及回执](registry/yunxia-license/2026.11.29.json)核对附件 SHA-256，在[最新正式版目录](agreements/yunxia-license/latest/)查阅包内的[版本说明](agreements/yunxia-license/latest/notes.md)和[采用指南](agreements/yunxia-license/latest/adoption.md)。版本编号见[日期版本规范](docs/versioning.md)，设计与审阅依据见[设计说明](agreements/yunxia-license/design.md)和[审阅记录](agreements/yunxia-license/review.md)。
+首个正式版于北京时间 2026 年 11 月 29 日公开。正式附件的 SHA-256 可按发布登记及回执核对。[发布登记及回执](registry/yunxia-license/2026.11.29.json)
+
+- **阅读最新正式版**　[包内文件](agreements/yunxia-license/latest/) · [版本说明](agreements/yunxia-license/latest/notes.md) · [采用指南](agreements/yunxia-license/latest/adoption.md)
+- **查阅维护依据**　[日期版本规范](docs/versioning.md) · [设计说明](agreements/yunxia-license/design.md) · [审阅记录](agreements/yunxia-license/review.md)
 
 ## 仓库许可
 
-夏Xià于 2026 年 11 月 29 日以个人身份，将本仓库维护文档、脚本、测试和配置中其有权授权的原创部分按《允夏宽松许可证》`2026.11.29` 提供，公开署名为夏Xià。交付这些材料时，可原样随附并转交根目录的许可全文、范围声明和保留声明。[许可证全文](LICENSE.md) · [逐文件授权范围](PROJECT-RIGHTS.md) · [第三方与保留声明](THIRD-PARTY.md)
+本仓的维护文档、脚本、测试和配置中，夏Xià有权授权的原创部分已采用《允夏宽松许可证》正式版 `2026.11.29`。[许可证全文](LICENSE.md) · [逐文件授权范围](PROJECT-RIGHTS.md)
 
-已发布的许可证正文及六份模板沿用各自的允夏许可声明。采用指南说明文字适用 CC BY 4.0，指南表中四段示例适用 CC0 1.0。版本说明沿用其分发条件。历史版本、第三方引文和外部品牌标识各依原有依据处理，登记和 `latest/` 中的副本保留对应材料的条件。[已发布材料的许可与例外](docs/project-rights.md#material-reuse)
+| 许可人 | 公开署名 | 采用日期 |
+| --- | --- | --- |
+| 夏Xià（个人） | 夏Xià | `2026-11-29` |
+
+交付上述维护材料时，可原样随附并转交根目录的许可全文、范围声明和保留声明。[第三方与保留声明](THIRD-PARTY.md)
+
+- **正文与模板**　已发布的许可证正文及六份模板沿用各自的允夏许可声明。[查看 `2026.11.29` 对应的六份模板原件](https://github.com/XiaTian-X/YunXia-Agreements/tree/489a4ad01e36cb216b2ab6ef3d1ed7f3913ad028/agreements/yunxia-license/templates)
+- **采用指南与示例**　指南说明文字适用 CC BY 4.0。“可复制的声明”列有四段示例，分别用于项目、知识内容、贡献和独立备选许可。其中夏Xià有权处分的原创示例措辞适用 CC0 1.0。[材料授权与例外](docs/project-rights.md#material-reuse)
+- **版本说明及其他材料**　版本说明沿用其分发条件。历史版本、第三方引文和外部品牌标识各依原有依据处理。登记和 `latest/` 中的副本保留对应材料的条件。
 
 ## 固定历史草案
 
-当前固定草案是《允夏宽松许可证》[`2026.11.29-draft.1`](registry/yunxia-license/2026.11.29-draft.1.json)，协议 ID 为 `yunxia-license`，正文 SHA-256 为 `b54233bbd3bddd2c7d465286f25e65c616b496d0ba85d570b0ac6fce1b44ee8a`。在含本地标签的仓库中，可用以下命令查看这次固定的正文和版本说明：
+首个正式版发布前，仓库固定了《允夏宽松许可证》[`2026.11.29-draft.1`](registry/yunxia-license/2026.11.29-draft.1.json)。协议 ID 为 `yunxia-license`，该草案正文的 SHA-256 为 `b54233bbd3bddd2c7d465286f25e65c616b496d0ba85d570b0ac6fce1b44ee8a`。取得对应标签后，可用以下命令查看草案正文和版本说明。
 
 ```bash
 git show yunxia-license/v2026.11.29-draft.1:agreements/yunxia-license/LICENSE.md
