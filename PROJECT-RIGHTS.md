@@ -70,12 +70,14 @@
 | provenance/repository-migration.json | e8c15c44dbf0e1108adfe35e03bfaa14338b2de177e344b3dda63bbe47344f8f | 排除于本次授权 |
 | registry/yunxia-brand-mark-display-license/2026.11.30-rc.1.json | 09970d9bb7ff5b06d9c0e20ee12a3b43475ccb018d78c0e1efc303c6b3ad4f82 | 排除于本次授权 |
 | registry/yunxia-brand-mark-display-license/2026.11.30.json | 230e9542743cf8e9d5c778b731d78670f022e83879ec8df59936e3b9742f2bc7 | 排除于本次授权 |
+| registry/yunxia-brand-mark-display-license/2026.12.12-rc.1.json | df68b40bf4b377c6defc1b55e1a0b172f4fc3f97199916351fcb97378563f3a1 | 排除于本次授权 |
 | registry/yunxia-license/0.9.2-draft.1.json | 3b509cf1a1372448a852fadb42bd3bc9e9a5971a4867f555cda25b84451a1a13 | 排除于本次授权 |
 | registry/yunxia-license/0.9.3-draft.1.json | b4a376c433d08aef0e0fba825aedb24fefb4e62f0c4358c24e8ddb1a110e903d | 排除于本次授权 |
 | registry/yunxia-license/0.9.3-draft.2.json | 76f63c199a1446a58a04e8f9a40c91a4265dacc81304626297cfc4496b8e6520 | 排除于本次授权 |
 | registry/yunxia-license/2026.11.29-draft.1.json | bed422a457da4774f17dfcd34dbcd1c102748563ff6e37a94e1c7f456fc8c787 | 排除于本次授权 |
 | registry/yunxia-license/2026.11.29-rc.1.json | 2f0a5b5c35007eec8ad0da7f5a254dee63e81544dcae3f30e09c71c802eb7ab6 | 排除于本次授权 |
 | registry/yunxia-license/2026.11.29.json | a509a01e840939478b4328853a85cc734802e82ef85b77194d5760b364923172 | 排除于本次授权 |
+| registry/yunxia-license/2026.12.12-rc.1.json | 8bcd80735d40032103782da93b71b8d483d03183d3f75baae29d1443c04b4c64 | 排除于本次授权 |
 | repository.json | 329ff0f09aa275423dab153c9141ad332c1121f919af4d530f860951c1132bc6 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | toolchain.lock.json | eceafa16271271ae0ef122c41f54e18464e680eb8420604273193426839d95c3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 
