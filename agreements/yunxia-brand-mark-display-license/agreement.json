@@ -1,6 +1,10 @@
 {
   "agreement_id": "yunxia-brand-mark-display-license",
-  "base": null,
+  "base": {
+    "agreement_id": "yunxia-brand-mark-display-license",
+    "sha256": "721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9",
+    "version": "2026.11.30"
+  },
   "format_version": 1,
   "kind": "license",
   "maintenance": "active",
@@ -8,37 +12,44 @@
   "purpose": "允许如实展示指代个人、公开账号、组织、品牌或项目的图样，界定账号头像、必要技术处理、随载体交付和项目发行中的标识使用范围。",
   "recommended": null,
   "review": {
-    "basis": "夏Xià以个人身份确认本次文书的制作来源、处分权限及已知引用例外，同意方案并确认完整正文摘要和配套定稿，明确授权本地提交及候选冻结。七节原文和分项文书告知经独立复核，附属说明经原始字节核对。待按候选包摘要和范围另行决定首次推送、正式发布。",
-    "date": "2026-11-30",
+    "basis": "经委托实施模板修订并复审。相对于修订前的本地稿，正文、采用指南、版本说明及已确认的复用条件未改。标识版两件模板分别复核逐行基准、拟采用与已采用、指定署名、软件和图样的不同许可、官方原包转发及独立发行。可见指引与成品分开，CC0 复用条件未改。交付前核对五件定稿与确切候选及附件。本地模板专项复审通过，原有固定授权不自动换版。本决定不授权提交、冻结、推送或发布。",
+    "date": "2026-12-12",
     "decision": "approved",
     "open_issues": [],
-    "reviewer": "夏Xià（维护者确认定稿），Codex 按委托复核并记录",
-    "source_sha256": "706dca50d96cb5ea12093b743783f57ebcdecffa229b84b9fcaa9767196b6193",
+    "reviewer": "Codex（受 夏 Xià 委托审阅）",
+    "source_sha256": "c3e619c425e4bc8f1c1588197fea2bc4768944532f097b2b1b2d7a7be68c1c9d",
     "source_snapshot": {
       "agreement": {
         "agreement_id": "yunxia-brand-mark-display-license",
+        "base": {
+          "agreement_id": "yunxia-brand-mark-display-license",
+          "sha256": "721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9",
+          "version": "2026.11.30"
+        },
         "kind": "license",
         "name": "允夏品牌标识展示许可证 / YunXia Brand Mark Display License",
         "purpose": "允许如实展示指代个人、公开账号、组织、品牌或项目的图样，界定账号头像、必要技术处理、随载体交付和项目发行中的标识使用范围。",
         "target_version": "auto"
       },
       "dependencies": {
-        "agreements/yunxia-brand-mark-display-license/release-notes.md": "e5aae498d1f9315bb82c47c3d3f350a0847ded435ca73fd8ef994aa0fc3be5f2"
+        "agreements/yunxia-brand-mark-display-license/release-notes.md": "15f823f1f7d71d0a594de273ed7b8b58c45b9edaa298613a89f3da86cebfb6ae",
+        "docs/principles.md": "c2aef45ddf0d97604a9e2cbfb027f6d3024c316f614c3092cf409f3126c7c231"
       },
       "files": {
-        "LICENSE.md": "721eb94083083953744fa7a585ffdc238cccc9ca9f55d857a650b7cf1a0fb8e9",
-        "README.md": "dd1f6a4d1894ca9d7a24c67c2b36bdf4a84852fa8aff95b1154da0bc6075921d",
-        "adoption.md": "b1b289dc737ff87b593705636dd0074b7f81641b665c3d45badfebc9ced19609",
+        "LICENSE.md": "78502f33eede8fca8849a20302ec707240e6f679299d9bf4d5ab51d0f5dd5a55",
+        "README.md": "630763007732bc5c483de0e4667bca0e4733f66800de6790bb1234e499d761bb",
+        "adoption.md": "b57541d74b20243cb7be641dab5fd17f78ad3db858e838f6937a39c50007c52a",
         "cases.json": "6779f68d281c7182952b5466fa3d2561fdaba2112a6db960cc0a6075fad4f877",
-        "design.md": "4862926a43abce71999fe314064ec0f011df83e70eb9b7537efa99ffeafc7c4b",
-        "review.md": "b2e56c4757030a4c3f2cf394e8bbbae5fd14414bac770fbf959b6a7a7d912b1a",
-        "templates/MARK-DECLARATION.md": "d2190f972c148e95544949e348fe5678f991366189c2c4bc57bb2990fa65cae5",
-        "templates/PROJECT-MARK-NOTICE.md": "b1f2c278ae54f9dd6a37b23d3f7d1deab1ff46be58efc9b43bd3cff2b9f14b7e"
+        "design.md": "d9e4eb56a9ebab0faa8b90b89cd70c1662f55d49cbf94231123bf26032f342bc",
+        "review.md": "693a4224713472efc64a9a89106014ccba1716dc4afe669283f443ea6c6f194a",
+        "templates/MARK-DECLARATION.md": "9be362a7b5ad8ec2fb0c3c65a0fc48dcfda5ade09c146f7b1cabebb05ade4c87",
+        "templates/PROJECT-MARK-NOTICE.md": "4e627321ddbe47397ad397a68be149dac32c92068669a53dfd0adcd6c87cde64"
       },
       "format_version": 1
     }
   },
   "review_dependencies": [
+    "docs/principles.md",
     "agreements/yunxia-brand-mark-display-license/release-notes.md"
   ],
   "stage": "review",

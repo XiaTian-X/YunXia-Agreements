@@ -1,5 +1,12 @@
+# 常规维护文件统一以 LF 检出。审阅、登记和交付材料按原始字节核验。
+* text=auto eol=lf
+/LICENSE.md -text
 agreements/*/text.txt -text
 agreements/**/LICENSE.txt -text
-agreements/**/LICENSE.md -text
-agreements/*/release-notes.md -text
-agreements/*/latest/notes.md -text
+agreements/*/*.md -text
+agreements/*/cases.json -text
+agreements/*/templates/** -text
+agreements/*/latest/** -text
+docs/principles.md -text
+docs/project-rights.md -text
+registry/** -text

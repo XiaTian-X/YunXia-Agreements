@@ -2,6 +2,8 @@
 
 本仓库只维护协议资料和真实维护记录。先读 [AGENTS.md](../AGENTS.md)、[系列原则](principles.md) 及目标协议的设计和审阅材料。
 
+修订前按[长期演进与修订审阅](principles.md#evolution)比较新旧条款。为具体材料选版时，先读[首次采用和后续选版](principles.md#adoption-policy)，再核对对应协议与采用声明。
+
 为协议分配版本号、判断跨日发布日期或恢复同一次发布时，使用[协议版本号规范](versioning.md)。
 
 通用维护流程只在工具仓库保存。读取 [toolchain.lock.json](../toolchain.lock.json) 的 `repository` 和 `commit`，从该确切提交读取 `AGENTS.md` 与 `docs/maintenance.md`；使用同一工具版本执行检查和维护，不复制另一份命令手册。工具仓库的 [项目入口](https://github.com/XiaTian-X/YunXia) 和 [获取工具说明](https://github.com/XiaTian-X/YunXia/blob/main/docs/development.md#toolchain) 用于发现工具，不能替代锁定提交。准备执行目录后，显式传入本协议仓库根路径，不把执行工具的目录当成协议目标。

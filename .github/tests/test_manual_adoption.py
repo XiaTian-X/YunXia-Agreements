@@ -1,5 +1,6 @@
 """Check the fixed references and forms used for manual adoption."""
 import hashlib
+from itertools import product
 import json
 from pathlib import Path
 import re
@@ -10,6 +11,22 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 AGREEMENT = ROOT / "agreements/yunxia-license"
+
+
+FORMS = ("PROJECT-RIGHTS.md", "content-example.md", "CONTRIBUTION-AUTHORIZATION.md", "LICENSE-OPTIONS.md")
+SLOT = re.compile(r"［([^］]+)］")
+HISTORY = "## 历史示例（仅供核对）"
+
+
+def template(name):
+    return (AGREEMENT / "templates" / name).read_text(encoding="utf-8")
+
+
+def copy_section(name):
+    # Use the same visible start and end as someone copying from GitHub.
+    _, body = template(name).split("\n## ", 1)
+    block, _ = body.split("\n## 填写说明\n")
+    return "## " + block.strip()
 
 
 class ManualAdoption(unittest.TestCase):
@@ -147,24 +164,24 @@ class ManualAdoption(unittest.TestCase):
         self.assertRegex(sentence, r"有权按所选版本[^。]*专利授权与共同安排[^。]*条件处分[^。]*部分按零计收")
 
     def test_review_snapshot_includes_material_reuse_rules(self):
-        policy = Path("docs/project-rights.md")
         entry = ROOT / ".yunxia-tool/tooling/yunxia.py"
         result = subprocess.check_output(
             [sys.executable, "-B", str(entry), "agreement", "--repository", str(ROOT),
              "inspect", "--id", "yunxia-license"], cwd=ROOT
         )
         snapshot = json.loads(result)["source_snapshot"]
-        self.assertEqual(snapshot["dependencies"][policy.as_posix()],
-                         hashlib.sha256((ROOT / policy).read_bytes()).hexdigest())
+        for policy in ("docs/project-rights.md", "docs/principles.md"):
+            with self.subTest(policy=policy):
+                self.assertEqual(snapshot["dependencies"][policy],
+                                 hashlib.sha256((ROOT / policy).read_bytes()).hexdigest())
 
-    def test_copied_declaration_separates_selected_and_reserved_material(self):
-        # Fill only the block that a project would copy into its deliverable.
-        # Its grant must still identify the selected material without its source table.
+    def test_historical_declaration_separates_selected_and_reserved_material(self):
+        # The retained draft example must remain usable under its original terms.
         templates = ("PROJECT-RIGHTS.md", "content-example.md", "CONTRIBUTION-AUTHORIZATION.md")
         for filename in templates:
             with self.subTest(template=filename):
                 text = (AGREEMENT / "templates" / filename).read_text(encoding="utf-8")
-                declaration = next(line for line in text.splitlines() if line.startswith(("拟采用声明：", "> ")))
+                declaration = next(line for line in text.split(HISTORY)[1].splitlines() if line.startswith(("拟采用声明：", "> ")))
                 inputs = {
                     "^许可人名称": "示例教材社",
                     "公开署名": "示例编辑部",
@@ -206,7 +223,7 @@ class ManualAdoption(unittest.TestCase):
                 self.assertIn(f"/blob/{commit}/{path.relative_to(ROOT).as_posix()}", form)
                 self.assertRegex(form, r"(?m)^- 许可人：［[^］]+］")
                 self.assertRegex(form, r"(?m)^- 公开署名：［[^］]*未指定时省略")
-                declaration = next(line for line in form.splitlines()
+                declaration = next(line for line in form.split(HISTORY)[1].splitlines()
                                    if line.startswith(("拟采用声明：", "> ")))
                 with_name = re.sub(r"［许可人名称[^］]*］", "示例教材社", declaration).replace(
                     "［指定的公开署名］", "示例编辑部",
@@ -239,13 +256,27 @@ class ManualAdoption(unittest.TestCase):
                 forwarding = next(line.split("如果本次只转交上游材料", 1)[1] for line in lines
                                   if "如果本次只转交上游材料" in line)
                 omissions, upstream = forwarding.split("。", 1)
-                for field in ("许可人", "公开署名", "拟授权句"):
+                for field in ("许可人", "公开署名", "授权决定"):
                     self.assertIn(field, omissions)
                 self.assertIn("省略", omissions)
                 self.assertRegex(upstream, r"上游许可人[^。]*署名[^。]*声明")
-                declaration = next(line for line in lines if line.startswith(("拟采用声明：", "> ")))
-                self.assertIn("仅转交", declaration)
-                self.assertRegex(declaration, r"上游|原许可")
+                # Transfer only. Keep the table but omit the complete grant.
+                table, grant = copy_section(filename).split("### 本次授权")
+                self.assertIn("仅转交", grant)
+                self.assertIn("原许可人", grant)
+                self.assertNotRegex(table, r"采用状态：|公开署名：|版本策略：|基准许可：")
+                source = "上游乙的声明及署名见附录二"
+                values = ["教程 r3", "图注", "仅转交"]
+                if filename == "PROJECT-RIGHTS.md":
+                    values.extend(["作者乙", "上游乙", source, "随书附录二"])
+                else:
+                    values.append(source)
+                self.assertEqual(len(SLOT.findall(table)), len(values))
+                inputs = iter(values)
+                result = SLOT.sub(lambda _: next(inputs), table)
+                self.assertIn("| 仅转交 |", result)
+                self.assertIn(source, result)
+                self.assertNotRegex(result, r"已采用|按允夏授权|yunxia-license")
         guide = (AGREEMENT / "adoption.md").read_text(encoding="utf-8").splitlines()
         for role in ("项目", "知识内容"):
             with self.subTest(guide=role):
@@ -265,10 +296,10 @@ class ManualAdoption(unittest.TestCase):
         self.assertRegex(project, r"工作稿[^\n]*可靠[^\n]*(?:遗漏|署名)")
 
     def test_static_index_delivery_can_be_recorded_without_a_runtime_service(self):
-        text = (AGREEMENT / "templates/AI-USAGE.md").read_text(encoding="utf-8")
+        text = copy_section("AI-USAGE.md")
         # Follow the instructions as a publisher that builds and ships an index offline.
         # Skip the entire runtime section, including any subsections under that heading.
-        sections = re.split(r"^## ", text, flags=re.MULTILINE)
+        sections = re.split(r"^### ", text, flags=re.MULTILINE)
         offline_rows = [line for section in sections if not section.startswith("运行")
                         for line in section.splitlines() if line.startswith("|") and "［" in line]
         self.assertTrue(any("语料" in row for row in offline_rows), "Missing input material")
@@ -286,10 +317,150 @@ class ManualAdoption(unittest.TestCase):
         guide_heading = (AGREEMENT / "adoption.md").read_text(encoding="utf-8").splitlines()[0]
         self.assertIn(names[0], guide_heading)
 
+    def test_selection_of_material_does_not_strip_the_standard_grant(self):
+        terms = (AGREEMENT / "LICENSE.md").read_text(encoding="utf-8").split("\n## 9. ", 1)[1]
+        self.assertIn("不因声明列举权利而删减第 3、4 节的授权", terms)
+        self.assertIn("许可人仅有部分许可权限的，超出其权限的部分须另核依据", terms)
+        self.assertIn("有权许可修改和分发却仅允许复制", terms)
+        self.assertIn("不能仅凭这种相互矛盾的声明认定已按本许可证授权", terms)
+        self.assertIn("漏附原选版声明，也不自动消灭依原声明取得的选择权", terms)
+
+    def test_target_project_alone_does_not_imply_consent_to_merge(self):
+        name = "CONTRIBUTION-AUTHORIZATION.md"
+        form = copy_section(name)
+        self.assertIn("确切目标版本", form)
+        self.assertNotIn("同意并入", form)
+        self.assertNotIn("明确同意", form)
+        instructions = template(name).split("## 填写说明")[1].split(HISTORY)[0]
+        self.assertIn("单凭提交补丁、填写目标版本或留空，均不推定同意并入", instructions)
+        self.assertIn("> 许可人明确同意将本声明选入的贡献并入本声明所列的确切目标项目版本。", instructions)
+
+    def test_copy_sections_do_not_depend_on_repository_layout(self):
+        for name in (*FORMS, "AI-USAGE.md", "COMPATIBILITY-RECORD.md"):
+            with self.subTest(template=name):
+                block = copy_section(name)
+                self.assertNotRegex(block, r"\]\(|<!--|待填|草案|历史示例|本模板|模板授权|0\.9\.")
+                self.assertNotIn("\n## ", block)
+                self.assertIn("填写说明", template(name).split("\n## ", 1)[0])
+                for table in re.findall(r"(?:^\|.*\|$\n?){2,}", block, re.M):
+                    rows = table.strip().splitlines()
+                    self.assertGreaterEqual(len(rows), 3)
+                    self.assertEqual({row.count("|") for row in rows}, {rows[0].count("|")})
+
+    def test_auxiliary_records_can_be_copied_without_granting_rights(self):
+        for name, counts in (("AI-USAGE.md", [6, 4, 5, 3]), ("COMPATIBILITY-RECORD.md", [10, 4, 8])):
+            with self.subTest(template=name):
+                form = copy_section(name)
+                tables = re.findall(r"(?:^\|.*\|$\n?){2,}", form, re.M)
+                self.assertEqual([t.splitlines()[0].count("|") - 1 for t in tables], counts)
+                for table in tables:
+                    for row in table.strip().splitlines()[2:]:
+                        self.assertEqual(len(SLOT.findall(row)), row.count("|") - 1)
+                result = SLOT.sub(lambda m: "P1" if m[1] == "路径编号" else "公开资料一", form)
+                self.assertNotRegex(result, r"［|］|采用状态：|已采用|拟采用|本次授权|待填|填写说明")
+                if name == "COMPATIBILITY-RECORD.md":
+                    self.assertEqual(result.count("| P1 |"), 3)
+
+    def test_compatibility_record_tracks_both_receipts(self):
+        form = copy_section("COMPATIBILITY-RECORD.md")
+        self.assertEqual(form.count("［路径编号］"), 3)
+        row, = [line for line in form.splitlines() if "跟随后续版本" in line]
+        base, chosen = row.split("|")[3:5]
+        for field in (base, chosen):
+            for detail in ("协议 ID", "版本", "正文 SHA-256", "全文位置", "正式发布登记", "完成回执"):
+                self.assertIn(detail, field)
+        self.assertIn("本路径适用条件", form)
+        self.assertIn("待补证据或未解决问题", form)
+        self.assertNotIn("交付条件／待补证据", template("COMPATIBILITY-RECORD.md"))
+
+    def test_complete_declarations_cover_plan_grant_attribution_and_version_choice(self):
+        version = "2099.01.01"
+        digest = hashlib.sha256(b"fictional base text").hexdigest()
+        for name, planned, follow, credit in product(FORMS, (True, False), (True, False), (True, False)):
+            with self.subTest(template=name, plan=planned, follow=follow, credit=credit):
+                form = copy_section(name)
+                if planned:
+                    form = re.sub(r"(?m)^- 授权日期或记录：.*\n", "", form)
+                if not credit:
+                    form = re.sub(r"(?m)^- 公开署名：.*\n", "", form)
+
+                def fill(match):
+                    field = match[1]
+                    if "／" in field:
+                        choices = field.split("／")
+                        if "已采用" in field:
+                            return choices[0 if planned else 1]
+                        if "跟随后续版本" in field:
+                            return choices[1 if follow else 0]
+                        choice = "拟按允夏授权" if planned else "按允夏授权"
+                        self.assertIn(choice, choices)
+                        return choice
+                    values = {
+                        "名称及版本": "教程 r3", "可用路径": "第三章", "文件、页码": "第三章",
+                        "身份与事实": "作者甲", "按权利类别": "权利人甲", "许可人（": "原声明见附录甲",
+                        "针对真实产物": "随书附录甲", "按该对象": "权利人甲，原声明见附录甲",
+                        "文件路径": "教程 r3 第三章", "章节、图像": "教程 r3 第三章",
+                        "选入的文件": "教程 r3 第三章", "分别列明创作": "作者甲享有相应权利",
+                        "文件、片段、权重": "教程 r3 第三章", "适用依据": "另见附录丙",
+                        "个人或组织名称": "夏 Xià", "如已指定": "夏 Xià",
+                        "实际授权日期": "2099-02-01", "确切版本": version,
+                        "正文摘要": digest, "仅转交": "上游封面", "其他独立许可": "示例许可 B 版",
+                        "其他许可全文": "附录乙", "基准版全文": "附录甲",
+                        "项目名称": "示例项目 r3，提交 12", "对应材料": "上游乙，见附录丙",
+                        "实际许可权限": "本人有权许可", "选项 A": "作者原稿", "选项 B": "同一章作者原稿",
+                    }
+                    matches = [v for key, v in values.items() if field.startswith(key)]
+                    self.assertEqual(len(matches), 1, field)
+                    return matches[0]
+
+                result = SLOT.sub(fill, form)
+                self.assertNotRegex(result, r"［|］|／|待填|未指定|选填|模板|草案")
+                self.assertIn("- 许可人：夏 Xià\n", result)
+                self.assertNotRegex(result, r"夏Xià|[\u4e00-\u9fff\u3000]夏 Xià|夏 Xià[\u4e00-\u9fff\u3000]")
+                self.assertEqual(result.count("公开署名："), int(credit))
+                if credit:
+                    self.assertIn("- 公开署名：夏 Xià\n", result)
+                self.assertEqual(result.count("拟采用。"), int(planned))
+                self.assertEqual(result.count("已采用。"), int(not planned))
+                self.assertEqual(result.count("2099-02-01"), int(not planned))
+                if planned:
+                    self.assertIn("尚未据此授权", result)
+                    self.assertNotIn("按《允夏宽松许可证》的全部条款授权", result)
+                    self.assertNotIn("授权日期或记录：", result)
+                self.assertEqual(result.count("跟随后续版本"), int(follow))
+                self.assertEqual(result.count("固定版本"), int(not follow))
+                if follow:
+                    self.assertIn("同一协议 ID 的任一后续正式版", result)
+                    self.assertIn("完整履行所选一版", result)
+                for fact in ("教程 r3 第三章", "排除范围：上游封面", "附录甲"):
+                    self.assertIn(fact, result)
+                for fact in ("yunxia-license", version, digest):
+                    self.assertEqual(result.count(fact), 1)
+                if name == "LICENSE-OPTIONS.md":
+                    a, b = [line for line in result.splitlines() if re.match(r"^\| [AB] \|", line)]
+                    self.assertIn(version, a)
+                    self.assertIn(digest, a)
+                    self.assertIn("完整适用该许可", a)
+                    self.assertIn("示例许可 B 版", b)
+                    self.assertIn("附录乙", b)
+                    self.assertNotIn("跟随", b)
+                    strategy, = [l for l in result.splitlines() if l.startswith("选项 A 的版本策略：")]
+                    # The table owns the exact edition. Prose must not introduce a second one.
+                    self.assertNotRegex(strategy, r"\d+\.\d+\.\d+|[a-f0-9]{64}")
+                    self.assertIn("不改变其他独立许可的条件", strategy)
+                    if not planned:
+                        self.assertIn("完整履行该项条件", result)
+                elif not planned:
+                    self.assertIn("在其有权许可的范围内按《允夏宽松许可证》的全部条款授权", result)
+                if name in ("PROJECT-RIGHTS.md", "content-example.md"):
+                    self.assertIn("| 拟按允夏授权 |" if planned else "| 按允夏授权 |", result)
+
     def test_declarations_identify_the_fixed_text_in_the_registry(self):
-        base = json.loads((AGREEMENT / "agreement.json").read_bytes())["base"]
-        aid, version, digest = (base[k] for k in ("agreement_id", "version", "sha256"))
+        # These examples cite the pre-rename draft, independent of the working revision base.
+        aid, version = AGREEMENT.name, "0.9.3-draft.2"
         entry = json.loads((ROOT / "registry" / aid / (version + ".json")).read_bytes())
+        self.assertEqual((entry["agreement_id"], entry["version"]), (aid, version))
+        digest = entry["sha256"]
         source = entry["source"]
         names = {"LICENSE.md", "LICENSE.txt", "text.txt"}.intersection(source["files"])
         self.assertEqual(len(names), 1)
@@ -308,7 +479,7 @@ class ManualAdoption(unittest.TestCase):
         }
         for filename, start in templates.items():
             with self.subTest(template=filename):
-                lines = (AGREEMENT / "templates" / filename).read_text(encoding="utf-8").splitlines()
+                lines = template(filename).split(HISTORY)[1].splitlines()
                 declaration = "\n".join(line for line in lines if line.startswith(start))
                 self.assertIn(fixed_name, declaration)
                 # The version ID identifies the historical draft. A project replacing
