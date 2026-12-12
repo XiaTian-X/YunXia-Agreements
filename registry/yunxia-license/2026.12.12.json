@@ -28,7 +28,17 @@
     },
     "manifest_sha256": "36d08c7507f23042cba89125ef52aa60d4b6179d31a09d8550d94ba83c78291c",
     "method": "github-release",
-    "state": "prepared"
+    "receipt": {
+      "assets": {
+        "yunxia-license-2026.12.12.zip": "d69c30c6d4984af20b6d913a58c35a7d1657293998762a0cb133ec313b83c1cb"
+      },
+      "delivered_at": "2026-12-12T14:52:46.000000+00:00",
+      "release_id": 479558498,
+      "tag_commit": "939f81e54e4915131d233e0ff1ce310c9fc3c18f",
+      "url": "https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12",
+      "verified_at": "2026-12-12T14:52:52.655874+00:00"
+    },
+    "state": "published"
   },
   "review": {
     "basis": "经委托实施模板修订并复审。相对于修订前的本地稿，正文、采用指南、版本说明及已确认的复用条件未改。宽松版六份模板的可复制内容与说明、历史示例分开。按计划、实际授权、转交、选择版本、可选署名及多许可分别核对，确认只写一次基准版，贡献并入同意单列。AI 说明与兼容记录未新增许可义务。核对首版复用原文及本次九件材料，交付前由有权主体确认定稿摘要。本地模板专项复审通过，原有固定授权不自动换版。本决定不授权提交、冻结、推送或发布。",
@@ -119,6 +129,6 @@
     "tag": "yunxia-license/v2026.12.12",
     "target_version": "auto"
   },
-  "status": "prepared",
+  "status": "released",
   "version": "2026.12.12"
 }

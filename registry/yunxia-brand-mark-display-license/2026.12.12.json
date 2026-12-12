@@ -28,7 +28,17 @@
     },
     "manifest_sha256": "af701f85287b62b7066f862852b24fa0279056619b5832983f989c8218d0a7d9",
     "method": "github-release",
-    "state": "prepared"
+    "receipt": {
+      "assets": {
+        "yunxia-brand-mark-display-license-2026.12.12.zip": "7b3e4a1808b80691d01a1f403fc9860ee52470e75d2e8447adfe17a9d3af9f51"
+      },
+      "delivered_at": "2026-12-12T14:53:49.000000+00:00",
+      "release_id": 479559354,
+      "tag_commit": "939f81e54e4915131d233e0ff1ce310c9fc3c18f",
+      "url": "https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-brand-mark-display-license/v2026.12.12",
+      "verified_at": "2026-12-12T14:53:55.669344+00:00"
+    },
+    "state": "published"
   },
   "review": {
     "basis": "经委托实施模板修订并复审。相对于修订前的本地稿，正文、采用指南、版本说明及已确认的复用条件未改。标识版两件模板分别复核逐行基准、拟采用与已采用、指定署名、软件和图样的不同许可、官方原包转发及独立发行。可见指引与成品分开，CC0 复用条件未改。交付前核对五件定稿与确切候选及附件。本地模板专项复审通过，原有固定授权不自动换版。本决定不授权提交、冻结、推送或发布。",
@@ -109,6 +119,6 @@
     "tag": "yunxia-brand-mark-display-license/v2026.12.12",
     "target_version": "auto"
   },
-  "status": "prepared",
+  "status": "released",
   "version": "2026.12.12"
 }
