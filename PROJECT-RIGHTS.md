@@ -35,8 +35,8 @@
 | .github/tests/test_manual_adoption.py | 96911ca5783feec9a37db9182a5cd3276bcef7df3cdcff8ab4a65855d06a89c4 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .github/workflows/check.yml | aac0f9808b0bb76cb23daa68e2cdfaf02a8deda844f02768acce31beb7782dc5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .gitignore | d3242888eb2b07ee238af74e1707317a0593237182203867cd1e155c12c1c513 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
-| AGENTS.md | 724688ffdce20cb256821d3897fa5430bebb869fa230d3e227a708dc9f8895d3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
-| README.md | 8d992a594dc626e5abbc3dac25abed0259116b214fe8dd420f2a7a188edcc899 | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
+| AGENTS.md | 6a0cea36740ed12ff482cd05141062f572026a865664acf7fa4a28696ebe0c42 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
+| README.md | c1e0c6d646edbfb234802b7e6aae84db413e5d13cfa0086212e5f83fdd5e60c9 | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
 | agreements/yunxia-brand-mark-display-license/LICENSE.md | 78502f33eede8fca8849a20302ec707240e6f679299d9bf4d5ab51d0f5dd5a55 | 保留原许可 |
 | agreements/yunxia-brand-mark-display-license/README.md | 630763007732bc5c483de0e4667bca0e4733f66800de6790bb1234e499d761bb | 排除于本次授权 |
 | agreements/yunxia-brand-mark-display-license/adoption.md | b57541d74b20243cb7be641dab5fd17f78ad3db858e838f6937a39c50007c52a | 保留原许可 |
