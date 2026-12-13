@@ -7,15 +7,24 @@
 - 公开署名：夏 Xià
 - 身份：以个人身份授权本仓库有权处分的原创维护材料。
 
-- 许可证：允夏宽松许可证 / YunXia Permissive License（`2026.11.29`，released）
+- 许可证：允夏宽松许可证 / YunXia Permissive License（`2026.12.12`，released）
 - 协议 ID：`yunxia-license`
-- 固定全文：`LICENSE.md`（SHA-256 `a95408fc50c874839c72333169f33d46806fed71fe6be51add8ba2c39109e47a`）
+- 固定全文：`LICENSE.md`（SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`）
 - 交付范围：GitHub 仓库快照、克隆以及相应源码交付。正式协议包继续按其中的材料声明分发。
 - 接收者：取得本仓库源码或维护材料的接收者
 
-采用日期：2026-11-29
+采用日期：2026-12-13
 
-上述许可人依据其确认的权限，将下表“所选协议范围”中的内容按上述固定版本授权。各行的公开说明可进一步限定该文件中选入的部分。
+- 版本策略：明示跟随后续版本
+- 基准版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
+- 实际选用版：`yunxia-license` / `2026.12.12`，正文 SHA-256 `c58c3cd1ae0ab10ee31dc8df7ca03c772d738b65a4d17c69ef84f5e4357be6c7`，[首次正式交付](https://github.com/XiaTian-X/YunXia-Agreements/releases/tag/yunxia-license/v2026.12.12)为北京时间 2026.12.12。
+在下列原声明允许的范围内，接收者可保留基准版或选择同一协议首次正式交付日晚于基准版的官方正式版。每次使用须完整遵守所选一版，原授权范围和例外不变。
+
+许可人的原选版声明
+
+<pre>确认两仓以 2026.12.12 为基准，明示允许接收者在原授权范围内完整选用基准版或同一协议 ID 的任一后续正式版</pre>
+
+下表“所选协议范围”中的内容依原声明及上述版本策略使用。各行的公开说明可进一步限定该文件中选入的部分。
 分别许可和排除项不因本声明改授；原有有效授权、署名和适用条件按其依据保留。
 
 | 文件 | 内容 SHA-256 | 范围 |
@@ -27,7 +36,7 @@
 | .github/workflows/check.yml | aac0f9808b0bb76cb23daa68e2cdfaf02a8deda844f02768acce31beb7782dc5 | 所选协议范围<br>公开说明：限本仓原创工作流与测试代码。所调用的第三方 Actions、工具及引入的他人内容保留原条件。 |
 | .gitignore | d3242888eb2b07ee238af74e1707317a0593237182203867cd1e155c12c1c513 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
 | AGENTS.md | 724688ffdce20cb256821d3897fa5430bebb869fa230d3e227a708dc9f8895d3 | 所选协议范围<br>公开说明：限本项目原创的维护说明或配置。被引用的资料、第三方组件及其权利各依原依据。 |
-| README.md | ef89085205457edd3c64bdcf5e667e7e6039a6ef5649293e9c517bdd6aebd0f2 | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
+| README.md | c23a12f273cc7e608341fff13bf43841f202d63545216b97dc98abf6a9c2a40e | 所选协议范围<br>公开说明：限原创介绍、编排和维护说明。页首外链 Logo 及相关品牌标识另依权利人的条件使用。 |
 | agreements/yunxia-brand-mark-display-license/LICENSE.md | 78502f33eede8fca8849a20302ec707240e6f679299d9bf4d5ab51d0f5dd5a55 | 保留原许可 |
 | agreements/yunxia-brand-mark-display-license/README.md | 630763007732bc5c483de0e4667bca0e4733f66800de6790bb1234e499d761bb | 排除于本次授权 |
 | agreements/yunxia-brand-mark-display-license/adoption.md | b57541d74b20243cb7be641dab5fd17f78ad3db858e838f6937a39c50007c52a | 保留原许可 |
