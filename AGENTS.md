@@ -4,8 +4,6 @@
 
 从 [任务导航](docs/README.md) 进入流程，先读 [系列原则](docs/principles.md) 和目标协议材料。按 [toolchain.lock.json](toolchain.lock.json) 的仓库地址与完整提交读取对应工具的 `AGENTS.md`、`docs/maintenance.md` 和实际 CLI，不能把最新工具分支或父仓当前 HEAD 当成已固定版本。固定工具可在忽略的 `.yunxia-tool/` 执行目录准备；已有目录先核对独立 Git 根、远端、提交和工作树，不重置已有改动。
 
-设定目标版本、固定草案或候选、准备或恢复正式发布时，必须按[协议版本号规范](docs/versioning.md)选号并核对日期、占用情况和工具支持范围。
-
 本仓库即使放在工具仓库的 `repositories/` 内也独立提交和推送。执行前核对 Git 顶层路径、协议 ID、分支和远端，协议发布目标是本仓库；缺少本仓库时不向上操作父仓。
 
 用户只有目标时，由 Agent 按通用维护流程梳理立项、起草、修改和审阅，复用已确认事实及授权，只补问影响下一步的缺口。分析建议、用户决定和待核事实分开保存；真实审阅和发布决定不能由测试通过或迁移推导。已有授权内的操作持续完成，不反复确认。
@@ -23,7 +21,7 @@
 - 编写、改动、审查根 `README.md` 或会改变该页的生成源 → `docs/project-readme.md`。协议入口与仓库自身许可分开判断。完整审查按内容叠加名称、署名等主题。
 - 展示名、图标替代文本、跨仓称谓或 GitHub About → `docs/project-naming.md`。同提交另取 `registry/projects.toml`（清单外），按 `projects.yunxia-agreements` 和仓库地址核对本仓身份和标题，按 `related_project`、`logo_project` 核对主仓和共用图标。
 - 个人公开署名 → `docs/personal-attribution.md`。区分现行说明与指定保留的署名、固定原文、历史授权及第三方声明。
-- 制定、分配或审查协议发布号 → `docs/project-versioning.md`。各协议 ID 独立按本仓日期规则编号，保留迁入版本。仅引用版本不触发。
+- 设定、分配或审查协议版本号，固定草案或候选，准备或恢复正式发布 → `docs/project-versioning.md` 与本仓[协议版本管理补充规范](docs/versioning.md)。按协议 ID 核对日期、编号占用和锁定工具的支持范围。仅引用版本不触发。
 - 通用文档约定与审查汇总 → `docs/project-standard.md`。变更规划、风险分档与交付验收 → `docs/development-workflow.md`，普通或高风险变更单再取 `docs/templates/change-brief.md`，复用等价记录。调整采用范围或接入方式 → `docs/adoption.md`。
 
 首次命中只读一次 `https://raw.githubusercontent.com/XiaTian-X/GuiXia/main/latest/manifest.json`。清单须为非空 JSON 对象，仅含四字段，各层键不重复。`version` 限主版本 1、无前导零的三段十进制正式号，`released_at` 为不晚于北京时间当天的有效日期 `YYYY-MM-DD`，`source_commit` 为 40 位小写十六进制，`files` 按原路径列 64 位小写十六进制 SHA-256。

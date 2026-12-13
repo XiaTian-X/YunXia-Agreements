@@ -31,7 +31,7 @@
 
 - **允夏宽松许可证**　[最新正式版正文](agreements/yunxia-license/latest/LICENSE.md) · [交付目录](agreements/yunxia-license/latest/) · [采用指南](agreements/yunxia-license/latest/adoption.md) · [版本说明](agreements/yunxia-license/latest/notes.md) · [首版发布回执](registry/yunxia-license/2026.11.29.json)
 - **允夏品牌标识展示许可证**　[最新正式版正文](agreements/yunxia-brand-mark-display-license/latest/LICENSE.md) · [交付目录](agreements/yunxia-brand-mark-display-license/latest/) · [采用指南](agreements/yunxia-brand-mark-display-license/latest/adoption.md) · [版本说明](agreements/yunxia-brand-mark-display-license/latest/notes.md) · [首版声明模板](https://github.com/XiaTian-X/YunXia-Agreements/tree/aa63ddaf02088b5e1c595a0cd0f3d8d0aca95f29/agreements/yunxia-brand-mark-display-license/templates) · [首版发布回执](registry/yunxia-brand-mark-display-license/2026.11.30.json)
-- **维护依据**　[日期版本规范](docs/versioning.md) · [宽松许可证设计说明](agreements/yunxia-license/design.md) · [宽松许可证审阅记录](agreements/yunxia-license/review.md) · [标识许可证设计说明](agreements/yunxia-brand-mark-display-license/design.md) · [标识许可证审阅记录](agreements/yunxia-brand-mark-display-license/review.md)
+- **维护依据**　[协议版本管理补充规范](docs/versioning.md) · [宽松许可证设计说明](agreements/yunxia-license/design.md) · [宽松许可证审阅记录](agreements/yunxia-license/review.md) · [标识许可证设计说明](agreements/yunxia-brand-mark-display-license/design.md) · [标识许可证审阅记录](agreements/yunxia-brand-mark-display-license/review.md)
 
 ## 固定历史草案
 
